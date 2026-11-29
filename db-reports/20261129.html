@@ -1,0 +1,217 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cemetery Data Time-Series Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h1, h2 { margin: 12px 0 8px 0; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 32px; }
+        th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: right; }
+        th { background-color: #f5f5f5; }
+        tr.diff-positive { background: #e0ffe0; }
+        tr.diff-negative { background: #ffe0e0; }
+        tr.biggest-diff { background: #fff9b2; font-weight: bold; }
+        .small { color: #888; font-size: 0.95em; }
+        .center { text-align: center; }
+    </style>
+</head>
+<body>
+<h1>Cemetery Data: Time-Series Comparison</h1>
+
+<!-- SUMMARY -->
+<h2>Summary of Changes</h2>
+<p>Below table shows <b>all cemeteries with any change</b> in at least one statistic (total_plots, total_interments, total_rois, total_persons):</p>
+<table>
+    <tr>
+        <th rowspan="2">Cemetery Name</th>
+        <th colspan="2">total_plots</th>
+        <th colspan="2">total_interments</th>
+        <th colspan="2">total_rois</th>
+        <th colspan="2">total_persons</th>
+    </tr>
+    <tr>
+        <th>Old</th><th>New</th>
+        <th>Old</th><th>New</th>
+        <th>Old</th><th>New</th>
+        <th>Old</th><th>New</th>
+    </tr>
+    <!-- ROWS BEGIN -->
+    <tr>
+        <td>Astana_Tegal_Gundul</td>
+        <td>186</td><td>186</td>
+        <td>18</td><td>18</td>
+        <td>18</td><td><span style="color:green">20</span></td>
+        <td>75</td><td><span style="color:red">66</span></td>
+    </tr>
+    <tr>
+        <td>living_legacy_mornington_green_forest</td>
+        <td>1998</td><td>1998</td>
+        <td>568</td><td>568</td>
+        <td>1172</td><td><span style="color:green">1174</span></td>
+        <td>2212</td><td><span style="color:green">2216</span></td>
+    </tr>
+    <tr>
+        <td>st_joseph_catholic_church_cottleville_cemetery</td>
+        <td>1164</td><td>1164</td>
+        <td>0</td><td>0</td>
+        <td>61</td><td><span style="color:green">64</span></td>
+        <td>78</td><td><span style="color:green">81</span></td>
+    </tr>
+    <tr>
+        <td>johnstown-cemetery</td>
+        <td>4839</td><td>4839</td>
+        <td>2258</td><td>2258</td>
+        <td>2912</td><td><span style="color:green">2917</span></td>
+        <td>4910</td><td><span style="color:green">4912</span></td>
+    </tr>
+    <tr>
+        <td>Grand_Army_of_the_Republic_Cemetery</td>
+        <td>14297</td><td>14297</td>
+        <td>11442</td><td><span style="color:red">11440</span></td>
+        <td>2179</td><td><span style="color:green">2180</span></td>
+        <td>21741</td><td><span style="color:green">21742</span></td>
+    </tr>
+    <tr>
+        <td>flanders_cemetery</td>
+        <td>431</td><td>431</td>
+        <td>40</td><td>40</td>
+        <td>129</td><td><span style="color:green">172</span></td>
+        <td>172</td><td>172</td>
+    </tr>
+    <tr>
+        <td>first_presbyterian_church_columbarium</td>
+        <td>506</td><td>506</td>
+        <td>208</td><td><span style="color:green">209</span></td>
+        <td>228</td><td>228</td>
+        <td>572</td><td><span style="color:green">573</span></td>
+    </tr>
+    <tr>
+        <td>Old_St_Patrick_Cemetery</td>
+        <td>1412</td><td>1412</td>
+        <td>685</td><td>685</td>
+        <td>1</td><td>1</td>
+        <td>685</td><td>685</td>
+    </tr>
+    <tr>
+        <td>phillip-island-cemetery</td>
+        <td>3192</td><td>3192</td>
+        <td>2794</td><td><span style="color:green">2795</span></td>
+        <td>590</td><td>590</td>
+        <td>3569</td><td><span style="color:green">3570</span></td>
+    </tr>
+    <tr>
+        <td>Old_St_Kilian_Cemetery</td>
+        <td>2061</td><td>2061</td>
+        <td>1217</td><td>1217</td>
+        <td>16</td><td>16</td>
+        <td>1219</td><td>1219</td>
+    </tr>
+    <tr>
+        <td>st_joseph_catholic_church_cottleville_cemetery</td>
+        <td>1164</td><td>1164</td>
+        <td>0</td><td>0</td>
+        <td>61</td><td><span style="color:green">64</span></td>
+        <td>78</td><td><span style="color:green">81</span></td>
+    </tr>
+    <tr class="biggest-diff">
+        <td>johnstown-cemetery</td>
+        <td>4839</td><td>4839</td>
+        <td>2258</td><td>2258</td>
+        <td>2912</td><td><span style="color:green">2917</span></td>
+        <td>4910</td><td><span style="color:green">4912</span></td>
+    </tr>
+    <tr>
+        <td>Grand_Army_of_the_Republic_Cemetery</td>
+        <td>14297</td><td>14297</td>
+        <td>11442</td><td><span style="color:red">11440</span></td>
+        <td>2179</td><td><span style="color:green">2180</span></td>
+        <td>21741</td><td><span style="color:green">21742</span></td>
+    </tr>
+    <tr>
+        <td>living_legacy_mornington_green_forest</td>
+        <td>1998</td><td>1998</td>
+        <td>568</td><td>568</td>
+        <td>1172</td><td><span style="color:green">1174</span></td>
+        <td>2212</td><td><span style="color:green">2216</span></td>
+    </tr>
+    <tr>
+        <td>Astana_Tegal_Gundul</td>
+        <td>186</td><td>186</td>
+        <td>18</td><td>18</td>
+        <td>18</td><td><span style="color:green">20</span></td>
+        <td>75</td><td><span style="color:red">66</span></td>
+    </tr>
+    <!-- ROWS END -->
+</table>
+
+<!-- LARGEST CHANGES -->
+<h2>Largest Changes by Absolute Count</h2>
+<table>
+    <tr>
+        <th>Cemetery Name</th>
+        <th>Field with Largest Change</th>
+        <th>Change (Old → New)</th>
+    </tr>
+    <tr>
+        <td>Astana_Tegal_Gundul</td>
+        <td>total_persons</td>
+        <td><b>-9</b> (75 → 66)</td>
+    </tr>
+    <tr>
+        <td>living_legacy_mornington_green_forest</td>
+        <td>total_persons</td>
+        <td><b>+4</b> (2212 → 2216)</td>
+    </tr>
+    <tr>
+        <td>st_joseph_catholic_church_cottleville_cemetery</td>
+        <td>total_rois</td>
+        <td><b>+3</b> (61 → 64)</td>
+    </tr>
+    <tr>
+        <td>johnstown-cemetery</td>
+        <td>total_rois</td>
+        <td><b>+5</b> (2912 → 2917)</td>
+    </tr>
+    <tr>
+        <td>Grand_Army_of_the_Republic_Cemetery</td>
+        <td>total_interments</td>
+        <td><b>-2</b> (11442 → 11440)</td>
+    </tr>
+    <tr>
+        <td>flanders_cemetery</td>
+        <td>total_rois</td>
+        <td><b>+43</b> (129 → 172)</td>
+    </tr>
+    <tr>
+        <td>first_presbyterian_church_columbarium</td>
+        <td>total_persons</td>
+        <td><b>+1</b> (572 → 573)</td>
+    </tr>
+    <tr>
+        <td>phillip-island-cemetery</td>
+        <td>total_interments</td>
+        <td><b>+1</b> (2794 → 2795)</td>
+    </tr>
+</table>
+
+<!-- NOTES -->
+<p class="small">
+    <b>Notes:</b>
+    <ul>
+        <li>
+            <span style="color:green">Green</span> = increase; 
+            <span style="color:red">Red</span> = decrease.
+        </li>
+        <li>
+            Only cemeteries with differences between periods are shown.
+        </li>
+        <li>
+            Values represent aggregate counts; differences indicate changes between the two datasets.
+        </li>
+    </ul>
+</p>
+</body>
+</html>
+```
