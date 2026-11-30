@@ -1,0 +1,187 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cemetery Data Comparison</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 12px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 2px 6px;
+            text-align: right;
+        }
+        th {
+            background: #eee;
+        }
+        .increase { background: #d0ffd0; }
+        .decrease { background: #ffe0e0; }
+        .nochange { background: #f8f8f8; }
+        .key { background: #ffd700; }
+    </style>
+</head>
+<body>
+    <h2>Cemetery Data Comparison Report</h2>
+    <p><strong>Key:</strong> <span class="increase">Increase</span>, <span class="decrease">Decrease</span>, <span class="nochange">No change</span>, <span class="key">Any column difference</span></p>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Plots 1</th>
+            <th>Plots 2</th>
+            <th>&Delta;Plots</th>
+            <th>Interments 1</th>
+            <th>Interments 2</th>
+            <th>&Delta;Interments</th>
+            <th>ROIs 1</th>
+            <th>ROIs 2</th>
+            <th>&Delta;ROIs</th>
+            <th>Persons 1</th>
+            <th>Persons 2</th>
+            <th>&Delta;Persons</th>
+        </tr>
+        <!-- Begin highlighted rows with differences -->
+        <tr class="key">
+            <td style="text-align:left;">Astana_Tegal_Gundul</td>
+            <td>186</td>
+            <td>186</td>
+            <td class="nochange">0</td>
+            <td>18</td>
+            <td>18</td>
+            <td class="nochange">0</td>
+            <td>18</td>
+            <td>20</td>
+            <td class="increase">+2</td>
+            <td>75</td>
+            <td>66</td>
+            <td class="decrease">-9</td>
+        </tr>
+        <tr class="key">
+            <td style="text-align:left;">living_legacy_mornington_green_forest</td>
+            <td>1998</td>
+            <td>1998</td>
+            <td class="nochange">0</td>
+            <td>568</td>
+            <td>568</td>
+            <td class="nochange">0</td>
+            <td>1172</td>
+            <td>1174</td>
+            <td class="increase">+2</td>
+            <td>2212</td>
+            <td>2216</td>
+            <td class="increase">+4</td>
+        </tr>
+        <tr class="key">
+            <td style="text-align:left;">phillip-island-cemetery</td>
+            <td>3192</td>
+            <td>3192</td>
+            <td class="nochange">0</td>
+            <td>2794</td>
+            <td>2795</td>
+            <td class="increase">+1</td>
+            <td>590</td>
+            <td>590</td>
+            <td class="nochange">0</td>
+            <td>3569</td>
+            <td>3570</td>
+            <td class="increase">+1</td>
+        </tr>
+        <tr class="key">
+            <td style="text-align:left;">johnstown-cemetery</td>
+            <td>4839</td>
+            <td>4839</td>
+            <td class="nochange">0</td>
+            <td>2258</td>
+            <td>2258</td>
+            <td class="nochange">0</td>
+            <td>2912</td>
+            <td>2917</td>
+            <td class="increase">+5</td>
+            <td>4910</td>
+            <td>4912</td>
+            <td class="increase">+2</td>
+        </tr>
+        <tr class="key">
+            <td style="text-align:left;">st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>1164</td>
+            <td>1164</td>
+            <td class="nochange">0</td>
+            <td>0</td>
+            <td>0</td>
+            <td class="nochange">0</td>
+            <td>61</td>
+            <td>64</td>
+            <td class="increase">+3</td>
+            <td>78</td>
+            <td>81</td>
+            <td class="increase">+3</td>
+        </tr>
+        <tr class="key">
+            <td style="text-align:left;">st_matthew_catholic_cemetery</td>
+            <td>1510</td>
+            <td>1510</td>
+            <td class="nochange">0</td>
+            <td>596</td>
+            <td>596</td>
+            <td class="nochange">0</td>
+            <td>1194</td>
+            <td>1196</td>
+            <td class="increase">+2</td>
+            <td>2329</td>
+            <td>2331</td>
+            <td class="increase">+2</td>
+        </tr>
+        <tr class="key">
+            <td style="text-align:left;">Grand_Army_of_the_Republic_Cemetery</td>
+            <td>14297</td>
+            <td>14297</td>
+            <td class="nochange">0</td>
+            <td>11442</td>
+            <td>11440</td>
+            <td class="decrease">-2</td>
+            <td>2179</td>
+            <td>2180</td>
+            <td class="increase">+1</td>
+            <td>21741</td>
+            <td>21742</td>
+            <td class="increase">+1</td>
+        </tr>
+        <tr class="key">
+            <td style="text-align:left;">osiris_demo_cemetery</td>
+            <td>4337</td>
+            <td>4337</td>
+            <td class="nochange">0</td>
+            <td>4789</td>
+            <td>4789</td>
+            <td class="nochange">0</td>
+            <td>2816</td>
+            <td>2816</td>
+            <td class="nochange">0</td>
+            <td>9543</td>
+            <td>9543</td>
+            <td class="nochange">0</td>
+        </tr>
+        <tr class="key">
+            <td style="text-align:left;">GFW_Demo_Cemetery</td>
+            <td>4337</td>
+            <td>4337</td>
+            <td class="nochange">0</td>
+            <td>4789</td>
+            <td>4789</td>
+            <td class="nochange">0</td>
+            <td>2816</td>
+            <td>2816</td>
+            <td class="nochange">0</td>
+            <td>9543</td>
+            <td>9543</td>
+            <td class="nochange">0</td>
+        </tr>
+        <!-- End highlighted rows -->
+    </table>
+    <p>Showing only records where any of the fields changed between the two datasets (other than where all 4 columns are identical between the two inputs).<br>
+    If you would like a summary, statistical analysis, or to see a different slice (such as all changed, or only new/removed cemeteries), you can request further breakdown.</p>
+</body>
+</html>
+```
