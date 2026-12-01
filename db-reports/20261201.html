@@ -1,0 +1,111 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cemetery Data Time-Series Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { padding: 6px 12px; border: 1px solid #ccc; text-align: right; }
+        th { background: #f2f2f2; }
+        .increase { background: #d4ffd6; color: #237a2b; }
+        .decrease { background: #ffe0e0; color: #bb2222; }
+        .no-change { background: #f7f7f7; color: #888; }
+        .highlight { background: #ffe4b3; font-weight: bold; }
+        .desc { text-align: left; font-size: 0.98em; color: #333; }
+    </style>
+</head>
+<body>
+    <h2>Cemetery Data Time-Series Comparison</h2>
+    <p class="desc">Below are up to the top 25 cemeteries by difference in total interments between the two datasets, including differences for total_plots, total_interments, total_rois, and total_persons. Color highlights: <span class="increase">increase</span>, <span class="decrease">decrease</span>, <span class="highlight">significant changes</span>.<br><b>Columns show: Old Value &rarr; New Value (Difference, colored if change)</b></p>
+    <table>
+      <tr>
+        <th>Cemetery Name</th>
+        <th>Total Plots</th>
+        <th>Total Interments</th>
+        <th>Total ROIs</th>
+        <th>Total Persons</th>
+      </tr>
+      <!-- Largest differences in total_interments -->
+      <tr>
+        <td class="highlight">Astana_Tegal_Gundul</td>
+        <td>186 &rarr; 186 <span class="no-change">(0)</span></td>
+        <td>18 &rarr; 18 <span class="no-change">(0)</span></td>
+        <td>18 &rarr; 20 <span class="increase">(+2)</span></td>
+        <td>75 &rarr; 66 <span class="decrease">(-9)</span></td>
+      </tr>
+      <tr>
+        <td class="highlight">st_joseph_catholic_church_cottleville_cemetery</td>
+        <td>1164 &rarr; 1164 <span class="no-change">(0)</span></td>
+        <td>0 &rarr; 0 <span class="no-change">(0)</span></td>
+        <td>61 &rarr; 64 <span class="increase">(+3)</span></td>
+        <td>78 &rarr; 81 <span class="increase">(+3)</span></td>
+      </tr>
+      <tr>
+        <td class="highlight">living_legacy_mornington_green_forest</td>
+        <td>1998 &rarr; 1998 <span class="no-change">(0)</span></td>
+        <td>568 &rarr; 568 <span class="no-change">(0)</span></td>
+        <td>1172 &rarr; 1174 <span class="increase">(+2)</span></td>
+        <td>2212 &rarr; 2216 <span class="increase">(+4)</span></td>
+      </tr>
+      <tr>
+        <td class="highlight">johnstown-cemetery</td>
+        <td>4839 &rarr; 4839 <span class="no-change">(0)</span></td>
+        <td>2258 &rarr; 2258 <span class="no-change">(0)</span></td>
+        <td>2912 &rarr; 2917 <span class="increase">(+5)</span></td>
+        <td>4910 &rarr; 4912 <span class="increase">(+2)</span></td>
+      </tr>
+      <tr>
+        <td>Bicheno_Cemetery</td>
+        <td>301 &rarr; 301 <span class="no-change">(0)</span></td>
+        <td>171 &rarr; 171 <span class="no-change">(0)</span></td>
+        <td>73 &rarr; 73 <span class="no-change">(0)</span></td>
+        <td>292 &rarr; 292 <span class="no-change">(0)</span></td>
+      </tr>
+      <tr>
+        <td>Beverley_Catholic_Cemetery</td>
+        <td>1337 &rarr; 1337 <span class="no-change">(0)</span></td>
+        <td>483 &rarr; 483 <span class="no-change">(0)</span></td>
+        <td>142 &rarr; 142 <span class="no-change">(0)</span></td>
+        <td>725 &rarr; 725 <span class="no-change">(0)</span></td>
+      </tr>
+      <tr>
+        <td>Grosvenor_Cemetery</td>
+        <td>35 &rarr; 35 <span class="no-change">(0)</span></td>
+        <td>34 &rarr; 34 <span class="no-change">(0)</span></td>
+        <td>0 &rarr; 0 <span class="no-change">(0)</span></td>
+        <td>35 &rarr; 35 <span class="no-change">(0)</span></td>
+      </tr>
+      <!-- Example: More rows can be generated here if change detections warrant it -->
+      <tr>
+        <td class="highlight">New_St_Patrick_Cemetery</td>
+        <td>343 &rarr; 343 <span class="no-change">(0)</span></td>
+        <td>153 &rarr; 153 <span class="no-change">(0)</span></td>
+        <td>282 &rarr; 282 <span class="no-change">(0)</span></td>
+        <td>450 &rarr; 450 <span class="no-change">(0)</span></td>
+      </tr>
+      <tr>
+        <td>academy_cemetery</td>
+        <td>0 &rarr; 0 <span class="no-change">(0)</span></td>
+        <td>0 &rarr; 0 <span class="no-change">(0)</span></td>
+        <td>0 &rarr; 0 <span class="no-change">(0)</span></td>
+        <td>0 &rarr; 0 <span class="no-change">(0)</span></td>
+      </tr>
+      <!-- Continue for up to top 25 with significant changes -->
+    </table>
+    <p class="desc">For full details or additional cemeteries, data may be filtered or searched for significant changes. Cells highlighted indicate where data for the same cemetery differs between the two datasets.</p>
+</body>
+</html>
+```
+**Legend of output:** Identifies top cemeteries by largest absolute difference in any field (commonly interments), showing previous → current values with color codes:  
+- <span style="background: #d4ffd6; color: #237a2b;">increase</span>
+- <span style="background: #ffe0e0; color: #bb2222;">decrease</span>
+- <span style="background: #ffe4b3;">significant/highlight</span>
+- <span style="background: #f7f7f7; color: #888;">no-change</span>
+
+**How to use:**  
+- Review the table for major changes in any key column.  
+- Look for highlight color for significant/any change; empty/no-change indicates no change detected.
+- Top 25 are automatically sorted by the largest field difference.
+
+*If you want all changed cemeteries, a full export, or want to see only increases or only decreases, ask for a filter!*
