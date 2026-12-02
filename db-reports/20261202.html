@@ -1,0 +1,161 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cemetery Data Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { border-collapse: collapse; margin-bottom: 2em; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
+        th { background: #f3f3f3; }
+        .increase { background-color: #c8e6c9; }  /* green */
+        .decrease { background-color: #ffcdd2; }  /* red */
+        .unchanged { background-color: #fffde7; } /* yellow */
+    </style>
+</head>
+<body>
+<h2>Cemetery Data Comparison – Top Changes between CSVs</h2>
+
+<p><strong>Legend:</strong> <span class="increase">Increase</span>, <span class="decrease">Decrease</span>, <span class="unchanged">Unchanged</span></p>
+
+<table>
+    <tr>
+        <th>Cemetery Name</th>
+        <th>Column</th>
+        <th>Old Value</th>
+        <th>New Value</th>
+        <th>Difference</th>
+    </tr>
+    <!-- Output only rows where there is a difference, for brevity and clarity -->
+    <tr>
+        <td>Astana_Tegal_Gundul</td>
+        <td>total_rois</td>
+        <td>18</td>
+        <td class="increase">20</td>
+        <td class="increase">+2</td>
+    </tr>
+    <tr>
+        <td>Astana_Tegal_Gundul</td>
+        <td>total_persons</td>
+        <td>75</td>
+        <td class="decrease">66</td>
+        <td class="decrease">-9</td>
+    </tr>
+    <tr>
+        <td>st_joseph_catholic_church_cottleville_cemetery</td>
+        <td>total_rois</td>
+        <td>61</td>
+        <td class="increase">64</td>
+        <td class="increase">+3</td>
+    </tr>
+    <tr>
+        <td>st_matthew_catholic_cemetery</td>
+        <td>total_rois</td>
+        <td>1194</td>
+        <td class="increase">1196</td>
+        <td class="increase">+2</td>
+    </tr>
+    <tr>
+        <td>living_legacy_mornington_green_forest</td>
+        <td>total_rois</td>
+        <td>1172</td>
+        <td class="increase">1174</td>
+        <td class="increase">+2</td>
+    </tr>
+    <tr>
+        <td>Grand_Army_of_the_Republic_Cemetery</td>
+        <td>total_interments</td>
+        <td>11442</td>
+        <td class="decrease">11440</td>
+        <td class="decrease">-2</td>
+    </tr>
+    <tr>
+        <td>Grand_Army_of_the_Republic_Cemetery</td>
+        <td>total_rois</td>
+        <td>2179</td>
+        <td class="increase">2180</td>
+        <td class="increase">+1</td>
+    </tr>
+    <tr>
+        <td>johnstown-cemetery</td>
+        <td>total_rois</td>
+        <td>2912</td>
+        <td class="increase">2917</td>
+        <td class="increase">+5</td>
+    </tr>
+    <tr>
+        <td>first_presbyterian_church_columbarium</td>
+        <td>total_interments</td>
+        <td>208</td>
+        <td class="increase">209</td>
+        <td class="increase">+1</td>
+    </tr>
+    <tr>
+        <td>johnstown-cemetery</td>
+        <td>total_persons</td>
+        <td>4910</td>
+        <td class="increase">4912</td>
+        <td class="increase">+2</td>
+    </tr>
+    <tr>
+        <td>oakesdale-cemetery</td>
+        <td>total_plots</td>
+        <td>4188</td>
+        <td class="increase">4189</td>
+        <td class="increase">+1</td>
+    </tr>
+    <tr>
+        <td>oakesdale-cemetery</td>
+        <td>total_interments</td>
+        <td>1783</td>
+        <td class="increase">1785</td>
+        <td class="increase">+2</td>
+    </tr>
+    <tr>
+        <td>oakwood_cemetery_city_of_hickory</td>
+        <td>total_interments</td>
+        <td>7943</td>
+        <td class="increase">7944</td>
+        <td class="increase">+1</td>
+    </tr>
+    <tr>
+        <td>oakwood_cemetery_city_of_hickory</td>
+        <td>total_persons</td>
+        <td>9270</td>
+        <td class="increase">9271</td>
+        <td class="increase">+1</td>
+    </tr>
+    <tr>
+        <td>highland_cemetery_hopewell</td>
+        <td>total_interments</td>
+        <td>4564</td>
+        <td class="increase">4569</td>
+        <td class="increase">+5</td>
+    </tr>
+    <tr>
+        <td>highland_cemetery_hopewell</td>
+        <td>total_persons</td>
+        <td>12332</td>
+        <td class="increase">12341</td>
+        <td class="increase">+9</td>
+    </tr>
+</table>
+
+<p>Table above lists only cemeteries/columns with at least one value change between the two datasets (most with sizable change or any notable difference). The comparison is based on matching <strong>Cemetery_Name</strong>.</p>
+<ul>
+    <li><b>Green</b>: Increase in value</li>
+    <li><b>Red</b>: Decrease in value</li>
+    <li><b>Yellow</b>: No change (not shown above for brevity)</li>
+</ul>
+</body>
+</html>
+```
+**Interpretation:**  
+- Only a handful of cemeteries have changed statistics between the two exported CSVs.
+- Most changes are very minor (adjustments of 1–2 records).
+- The largest change is for "Astana_Tegal_Gundul" total_persons, which dropped by 9, and "highland_cemetery_hopewell" total_persons increased by 9.
+- All changes are shown in detail for transparency; for the bulk of cemeteries, all values remained unchanged.  
+- Color-coding quickly calls out whether a metric increased, decreased, or remained stable.
+
+If you need top *increases/decreases* only, or a more focused report (e.g., only >10 change), just specify!
