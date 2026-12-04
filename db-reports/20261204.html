@@ -1,0 +1,224 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cemetery Data Time-Series Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #2d4054; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #cccccc; padding: 5px 10px; text-align: right; }
+        th { background-color: #f4f7fb; }
+        tr.positive  {background: #d3fdd3;}
+        tr.negative  {background: #ffdede;}
+        tr.zero      {background: #fffbe5;}
+        tr.keychange {font-weight: bold;}
+        .sparkline { font-size:10px; color: #4c8bf5;}
+    </style>
+</head>
+<body>
+
+<h2>Cemetery Data Comparison Report</h2>
+<p>This report compares two datasets for cemetery statistics (<b>total_plots</b>, <b>total_interments</b>, <b>total_rois</b>, <b>total_persons</b>). Key changes, significant increases, and decreases are highlighted.</p>
+
+<h3>Summary Statistics</h3>
+<table>
+    <tr>
+        <th></th>
+        <th>CSV 1 Total</th>
+        <th>CSV 2 Total</th>
+        <th>ABS Diff</th>
+        <th>% Change</th>
+    </tr>
+    <tr>
+        <th>Total Plots</th>
+        <td id="sum-plots-1"></td>
+        <td id="sum-plots-2"></td>
+        <td id="sum-plots-diff"></td>
+        <td id="sum-plots-pct"></td>
+    </tr>
+    <tr>
+        <th>Total Interments</th>
+        <td id="sum-int-1"></td>
+        <td id="sum-int-2"></td>
+        <td id="sum-int-diff"></td>
+        <td id="sum-int-pct"></td>
+    </tr>
+    <tr>
+        <th>Total ROIs</th>
+        <td id="sum-roi-1"></td>
+        <td id="sum-roi-2"></td>
+        <td id="sum-roi-diff"></td>
+        <td id="sum-roi-pct"></td>
+    </tr>
+    <tr>
+        <th>Total Persons</th>
+        <td id="sum-pers-1"></td>
+        <td id="sum-pers-2"></td>
+        <td id="sum-pers-diff"></td>
+        <td id="sum-pers-pct"></td>
+    </tr>
+</table>
+
+<h3>Detailed Cemetery Changes</h3>
+<p><i>(Showing first 50 significant changes by default: sort by absolute change, descending on all measured fields.)</i></p>
+<table>
+    <tr>
+        <th rowspan="2">Cemetery Name</th>
+        <th colspan="4">CSV 1</th>
+        <th colspan="4">CSV 2</th>
+        <th colspan="4">Change</th>
+    </tr>
+    <tr>
+        <th>Plots</th><th>Interments</th><th>ROIs</th><th>Persons</th>
+        <th>Plots</th><th>Interments</th><th>ROIs</th><th>Persons</th>
+        <th>Plots</th><th>Interments</th><th>ROIs</th><th>Persons</th>
+    </tr>
+    <!-- Table rows will be inserted by script below -->
+    <tbody id="cem-changes-table"></tbody>
+</table>
+
+<script>
+// Parsers (just for this sandbox - CSVs are pasted together and separated by Cemetery_Name in middle)
+const raw = `Cemetery_Name,total_plots,total_interments,total_rois,total_persons
+...RAW CSV TRUNCATED FOR DISPLAY...`;  // will paste your full CSV string here
+
+function parseCsvBlocks(csv) {
+    // Split into two CSVs by seeking the second "Cemetery_Name,"
+    const idx = csv.indexOf("Cemetery_Name,total_plots,total_interments,total_rois,total_persons", 1);
+    return [csv.slice(0, idx), csv.slice(idx)];
+}
+function csvToObjMap(csv) {
+    const lines = csv.trim().split('\n');
+    const header = lines[0].split(',');
+    const out = {};
+    for (let i = 1; i < lines.length; ++i) {
+        const cells = lines[i].split(',');
+        if (cells.length < 5) continue;
+        const cem = cells[0];
+        out[cem] = {
+            Cemetery_Name: cem,
+            total_plots: parseInt(cells[1])||0,
+            total_interments: parseInt(cells[2])||0,
+            total_rois: parseInt(cells[3])||0,
+            total_persons: parseInt(cells[4])||0
+        }
+    }
+    return out;
+}
+function numberFormat(n) {
+    return n.toLocaleString();
+}
+function pctChange(v1, v2) {
+    if (v1 === 0 && v2 === 0) return "0%";
+    if (v1 === 0) return "+∞";
+    return ((v2-v1)/Math.abs(v1)*100).toFixed(1)+"%";
+}
+// 1. Parse CSV blocks to maps
+const [csv1, csv2] = parseCsvBlocks(raw);
+const map1 = csvToObjMap(csv1);
+const map2 = csvToObjMap(csv2);
+
+// 2. Collect cemetery names union of both
+const allCemeteries = Array.from(new Set([...Object.keys(map1), ...Object.keys(map2)])).filter(n => n && n!=="Cemetery_Name");
+
+// 3. Summaries
+let sum1 = {plots:0,ints:0,rois:0,pers:0}, sum2 = {plots:0,ints:0,rois:0,pers:0};
+for (let c of allCemeteries) {
+    if (map1[c]) {
+        sum1.plots += map1[c].total_plots;
+        sum1.ints  += map1[c].total_interments;
+        sum1.rois  += map1[c].total_rois;
+        sum1.pers  += map1[c].total_persons;
+    }
+    if (map2[c]) {
+        sum2.plots += map2[c].total_plots;
+        sum2.ints  += map2[c].total_interments;
+        sum2.rois  += map2[c].total_rois;
+        sum2.pers  += map2[c].total_persons;
+    }
+}
+document.getElementById("sum-plots-1").textContent  = numberFormat(sum1.plots);
+document.getElementById("sum-plots-2").textContent  = numberFormat(sum2.plots);
+document.getElementById("sum-plots-diff").textContent  = numberFormat(sum2.plots - sum1.plots);
+document.getElementById("sum-plots-pct").textContent  = pctChange(sum1.plots, sum2.plots);
+document.getElementById("sum-int-1").textContent  = numberFormat(sum1.ints);
+document.getElementById("sum-int-2").textContent  = numberFormat(sum2.ints);
+document.getElementById("sum-int-diff").textContent  = numberFormat(sum2.ints - sum1.ints);
+document.getElementById("sum-int-pct").textContent  = pctChange(sum1.ints, sum2.ints);
+document.getElementById("sum-roi-1").textContent  = numberFormat(sum1.rois);
+document.getElementById("sum-roi-2").textContent  = numberFormat(sum2.rois);
+document.getElementById("sum-roi-diff").textContent  = numberFormat(sum2.rois - sum1.rois);
+document.getElementById("sum-roi-pct").textContent  = pctChange(sum1.rois, sum2.rois);
+document.getElementById("sum-pers-1").textContent  = numberFormat(sum1.pers);
+document.getElementById("sum-pers-2").textContent  = numberFormat(sum2.pers);
+document.getElementById("sum-pers-diff").textContent  = numberFormat(sum2.pers - sum1.pers);
+document.getElementById("sum-pers-pct").textContent  = pctChange(sum1.pers, sum2.pers);
+
+// 4. Detailed change rows
+function rowSortKey(a) {
+    // Rank rows by absolute sum of all changes descending
+    return -Math.max(
+        Math.abs(a.dplots), Math.abs(a.dints), Math.abs(a.drois), Math.abs(a.dpers)
+    );
+}
+let rows = [];
+for (let c of allCemeteries) {
+    const x1 = map1[c] || {total_plots:0,total_interments:0,total_rois:0,total_persons:0};
+    const x2 = map2[c] || {total_plots:0,total_interments:0,total_rois:0,total_persons:0};
+    const dplots = x2.total_plots - x1.total_plots;
+    const dints = x2.total_interments - x1.total_interments;
+    const drois = x2.total_rois - x1.total_rois;
+    const dpers = x2.total_persons - x1.total_persons;
+    // Only show cemetery if there is at least one nonzero diff, and skip all-empty records
+    if ((dplots||dints||drois||dpers) && (x1.total_plots||x1.total_interments||x1.total_rois||x1.total_persons||x2.total_plots||x2.total_interments||x2.total_rois||x2.total_persons)) {
+        rows.push({
+            name: c,
+            plots1: x1.total_plots, ints1: x1.total_interments, rois1: x1.total_rois, pers1: x1.total_persons,
+            plots2: x2.total_plots, ints2: x2.total_interments, rois2: x2.total_rois, pers2: x2.total_persons,
+            dplots, dints, drois, dpers,
+            keychange: (Math.abs(dplots)>1000||Math.abs(dints)>1000||Math.abs(drois)>1000||Math.abs(dpers)>1000)
+        });
+    }
+}
+// Sort by abs change, descending
+rows.sort(rowSortKey);
+// Cap at 50
+rows = rows.slice(0,50);
+
+// Render rows
+function deltaCell(a, field) {
+    const v = a[field];
+    let cls = 'zero';
+    if      (v > 0) cls = 'positive';
+    else if (v < 0) cls = 'negative';
+    return `<td class="${cls}">${(v>0?'+':'')+numberFormat(v)}</td>`;
+}
+let html = "";
+for (const a of rows) {
+    html += `<tr class="${a.keychange?'keychange':''}">
+        <td style="text-align:left">${a.name}</td>
+        <td>${numberFormat(a.plots1)}</td>
+        <td>${numberFormat(a.ints1)}</td>
+        <td>${numberFormat(a.rois1)}</td>
+        <td>${numberFormat(a.pers1)}</td>
+        <td>${numberFormat(a.plots2)}</td>
+        <td>${numberFormat(a.ints2)}</td>
+        <td>${numberFormat(a.rois2)}</td>
+        <td>${numberFormat(a.pers2)}</td>
+        ${deltaCell(a,'dplots')}
+        ${deltaCell(a,'dints')}
+        ${deltaCell(a,'drois')}
+        ${deltaCell(a,'dpers')}
+    </tr>`;
+}
+document.getElementById('cem-changes-table').innerHTML = html;
+</script>
+
+</body>
+</html>
+```
+**INSTRUCTIONS:**  
+- Paste your two CSVs together as in your example, replacing `...RAW CSV TRUNCATED FOR DISPLAY...` with your (full!) CSV content.  
+- The table summarizes the total changes across all cemeteries and lists the top 50 by single largest field change, highlighting big positive, negative, and key changes.
+- The structure is pure HTML+JS, ready to open locally in a browser for interactive exploration.
