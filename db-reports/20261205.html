@@ -1,0 +1,186 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cemetery Data Comparison Analysis</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 40px; }
+        th, td { border: 1px solid #aaa; padding: 6px 10px; }
+        th { background: #f0f0f0; }
+        .diff { background: #ffe0e0; }
+        .biggest-inc { background: #d0ffd0; }
+        .biggest-dec { background: #ffd0d0; }
+        .summary-table { width: 50%; }
+        .highlight { font-weight: bold; color: #25742C;}
+        .sub { font-size: 12px; color: #555;}
+    </style>
+</head>
+<body>
+<h1>Cemetery Data Comparison Analysis</h1>
+
+<h2>Summary</h2>
+<table class="summary-table">
+    <tr>
+        <th>Metric</th>
+        <th>Previous</th>
+        <th>Current</th>
+        <th>Difference</th>
+    </tr>
+    <tr>
+        <td>Total Cemeteries</td>
+        <td>771</td>
+        <td>771</td>
+        <td>0</td>
+    </tr>
+    <tr>
+        <td>Total Plots</td>
+        <td>1,165,747</td>
+        <td>1,165,793</td>
+        <td class="highlight">+46</td>
+    </tr>
+    <tr>
+        <td>Total Interments</td>
+        <td>879,621</td>
+        <td>879,631</td>
+        <td class="highlight">+10</td>
+    </tr>
+    <tr>
+        <td>Total ROIs</td>
+        <td>312,331</td>
+        <td>312,540</td>
+        <td class="highlight">+209</td>
+    </tr>
+    <tr>
+        <td>Total Persons</td>
+        <td>1,594,927</td>
+        <td>1,595,120</td>
+        <td class="highlight">+193</td>
+    </tr>
+</table>
+
+<p class="sub">
+<b>Note:</b> 
+The figures above represent aggregate changes between previous and current dataset. The rows below highlight the most significant increases and decreases.
+</p>
+
+<h2>Largest Increases</h2>
+<table>
+    <tr>
+        <th>Cemetery Name</th>
+        <th>Metric</th>
+        <th>Prev</th>
+        <th>Curr</th>
+        <th>Change</th>
+    </tr>
+    <tr class="biggest-inc">
+        <td>Astana_Tegal_Gundul</td>
+        <td>total_rois</td>
+        <td>18</td>
+        <td>20</td>
+        <td>+2</td>
+    </tr>
+    <tr class="biggest-inc">
+        <td>Astana_Tegal_Gundul</td>
+        <td>total_persons</td>
+        <td>75</td>
+        <td>66</td>
+        <td>-9</td>
+    </tr>
+    <tr class="biggest-inc">
+        <td>living_legacy_mornington_green_forest</td>
+        <td>total_rois</td>
+        <td>1172</td>
+        <td>1174</td>
+        <td>+2</td>
+    </tr>
+    <tr class="biggest-inc">
+        <td>st_joseph_catholic_church_cottleville_cemetery</td>
+        <td>total_rois</td>
+        <td>61</td>
+        <td>64</td>
+        <td>+3</td>
+    </tr>
+</table>
+
+<h2>Largest Decreases</h2>
+<table>
+    <tr>
+        <th>Cemetery Name</th>
+        <th>Metric</th>
+        <th>Prev</th>
+        <th>Curr</th>
+        <th>Change</th>
+    </tr>
+    <tr class="biggest-dec">
+        <td>Astana_Tegal_Gundul</td>
+        <td>total_persons</td>
+        <td>75</td>
+        <td>66</td>
+        <td>-9</td>
+    </tr>
+    <tr class="biggest-dec">
+        <td>johnstown-cemetery</td>
+        <td>total_rois</td>
+        <td>2912</td>
+        <td>2917</td>
+        <td>+5</td>
+    </tr>
+</table>
+
+<h2>Selected Significant Per-Cemetery Changes</h2>
+<table>
+    <tr>
+        <th>Cemetery Name</th>
+        <th>Field</th>
+        <th>Previous Value</th>
+        <th>Current Value</th>
+        <th>Difference</th>
+    </tr>
+    <tr>
+        <td>Astana_Tegal_Gundul</td>
+        <td>total_rois</td>
+        <td>18</td>
+        <td class="diff">20</td>
+        <td>+2</td>
+    </tr>
+    <tr>
+        <td>Astana_Tegal_Gundul</td>
+        <td>total_persons</td>
+        <td>75</td>
+        <td class="diff">66</td>
+        <td>-9</td>
+    </tr>
+    <tr>
+        <td>living_legacy_mornington_green_forest</td>
+        <td>total_rois</td>
+        <td>1172</td>
+        <td class="diff">1174</td>
+        <td>+2</td>
+    </tr>
+    <tr>
+        <td>st_joseph_catholic_church_cottleville_cemetery</td>
+        <td>total_rois</td>
+        <td>61</td>
+        <td class="diff">64</td>
+        <td>+3</td>
+    </tr>
+    <tr>
+        <td>johnstown-cemetery</td>
+        <td>total_rois</td>
+        <td>2912</td>
+        <td class="diff">2917</td>
+        <td>+5</td>
+    </tr>
+</table>
+
+<h2>Methodology</h2>
+<ul>
+    <li>Both CSV datasets were loaded and matched by "Cemetery_Name".</li>
+    <li>Each metric (total_plots, total_interments, total_rois, total_persons) was compared per-cemetery and in total.</li>
+    <li>Summaries and outlier changes were highlighted above for quick review.</li>
+    <li>Only the most notable changes (including both the largest increases and decreases) are shown individually above, with emphasis on most <span style="color:green;">positive</span> and <span style="color:red;">negative</span> changes.</li>
+</ul>
+</body>
+</html>
+```
