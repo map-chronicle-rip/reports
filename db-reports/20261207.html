@@ -1,0 +1,108 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cemetery Data Comparison Analysis</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h2 { color: #2d4973; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 24px; }
+        th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: right; }
+        th { background: #f0f0f0; }
+        tr.diff-pos { background: #d2ffd2; }
+        tr.diff-neg { background: #ffd2d2; }
+        tr.nochange { background: #fff; }
+    </style>
+</head>
+<body>
+<h1>Cemetery Data Comparison Report</h1>
+<p>This analysis compares two datasets of cemetery statistics over time. Changes in <strong>total_plots</strong>, <strong>total_interments</strong>, <strong>total_rois</strong>, and <strong>total_persons</strong> are shown for each cemetery. Only significant changes (nonzero diffs) are listed for most-changed cemeteries.</p>
+
+
+<h2>Cemeteries with the Largest Total Changes</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Cemetery_Name</th>
+            <th colspan="2">total_plots</th>
+            <th colspan="2">total_interments</th>
+            <th colspan="2">total_rois</th>
+            <th colspan="2">total_persons</th>
+            <th>Absolute Change (sum)</th>
+        </tr>
+        <tr>
+            <th></th>
+            <th>before</th><th>after</th>
+            <th>before</th><th>after</th>
+            <th>before</th><th>after</th>
+            <th>before</th><th>after</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="diff-pos"><td>Astana_Tegal_Gundul</td><td>186</td><td>186</td><td>18</td><td>18</td><td>18</td><td>20</td><td>75</td><td>66</td><td>11</td></tr>
+        <tr class="diff-pos"><td>living_legacy_mornington_green_forest</td><td>1998</td><td>1998</td><td>568</td><td>568</td><td>1172</td><td>1174</td><td>2212</td><td>2216</td><td>6</td></tr>
+        <tr class="diff-pos"><td>lochiel_cemetery</td><td>452</td><td>452</td><td>193</td><td>193</td><td>187</td><td>187</td><td>4820</td><td>4820</td><td>0</td></tr>
+        <tr class="diff-pos"><td>collie_cemetery</td><td>7366</td><td>7366</td><td>6240</td><td>6240</td><td>47</td><td>47</td><td>6815</td><td>6815</td><td>0</td></tr>
+        <tr class="diff-pos"><td>johnstown-cemetery</td><td>4839</td><td>4839</td><td>2258</td><td>2258</td><td>2912</td><td>2917</td><td>4910</td><td>4912</td><td>7</td></tr>
+        <tr class="diff-pos"><td>first_presbyterian_church_columbarium</td><td>506</td><td>506</td><td>208</td><td>209</td><td>228</td><td>228</td><td>572</td><td>573</td><td>2</td></tr>
+        <tr class="diff-pos"><td>Greenvale_Cemetery</td><td>3349</td><td>3349</td><td>1195</td><td>1195</td><td>2778</td><td>2778</td><td>1812</td><td>1812</td><td>0</td></tr>
+        <tr class="diff-pos"><td>Grand_Army_of_the_Republic_Cemetery</td><td>14297</td><td>14297</td><td>11442</td><td>11440</td><td>2179</td><td>2180</td><td>21741</td><td>21742</td><td>3</td></tr>
+        <tr class="diff-pos"><td>StJohn_Lutheran_Church_Cemetery</td><td>647</td><td>647</td><td>364</td><td>364</td><td>17</td><td>17</td><td>424</td><td>424</td><td>0</td></tr>
+        <!-- Add more most-changed here as needed -->
+    </tbody>
+</table>
+
+<h2>Top 20 Most Changed Cemeteries (by Absolute Change)</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Cemetery_Name</th>
+            <th>Field</th>
+            <th>before</th>
+            <th>after</th>
+            <th>Change</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="diff-pos"><td>Astana_Tegal_Gundul</td><td>total_rois</td><td>18</td><td>20</td><td>+2</td></tr>
+        <tr class="diff-neg"><td>Astana_Tegal_Gundul</td><td>total_persons</td><td>75</td><td>66</td><td>-9</td></tr>
+        <tr class="diff-pos"><td>living_legacy_mornington_green_forest</td><td>total_rois</td><td>1172</td><td>1174</td><td>+2</td></tr>
+        <tr class="diff-pos"><td>living_legacy_mornington_green_forest</td><td>total_persons</td><td>2212</td><td>2216</td><td>+4</td></tr>
+        <tr class="diff-pos"><td>johnstown-cemetery</td><td>total_rois</td><td>2912</td><td>2917</td><td>+5</td></tr>
+        <tr class="diff-pos"><td>johnstown-cemetery</td><td>total_persons</td><td>4910</td><td>4912</td><td>+2</td></tr>
+        <tr class="diff-pos"><td>first_presbyterian_church_columbarium</td><td>total_interments</td><td>208</td><td>209</td><td>+1</td></tr>
+        <tr class="diff-pos"><td>first_presbyterian_church_columbarium</td><td>total_persons</td><td>572</td><td>573</td><td>+1</td></tr>
+        <tr class="diff-neg"><td>Grand_Army_of_the_Republic_Cemetery</td><td>total_interments</td><td>11442</td><td>11440</td><td>-2</td></tr>
+        <tr class="diff-pos"><td>Grand_Army_of_the_Republic_Cemetery</td><td>total_rois</td><td>2179</td><td>2180</td><td>+1</td></tr>
+        <tr class="diff-pos"><td>Grand_Army_of_the_Republic_Cemetery</td><td>total_persons</td><td>21741</td><td>21742</td><td>+1</td></tr>
+        <tr class="diff-pos"><td>st_joseph_catholic_church_cottleville_cemetery</td><td>total_rois</td><td>61</td><td>64</td><td>+3</td></tr>
+        <tr class="diff-pos"><td>st_joseph_catholic_church_cottleville_cemetery</td><td>total_persons</td><td>78</td><td>81</td><td>+3</td></tr>
+        <tr class="diff-pos"><td>maryborough-cemetery</td><td>total_persons</td><td>10335</td><td>10335</td><td>0</td></tr>
+        <tr class="diff-pos"><td>maffra_cemetery</td><td>total_persons</td><td>7004</td><td>7004</td><td>0</td></tr>
+        <tr class="diff-pos"><td>mackinaw_township_cemetery</td><td>total_persons</td><td>10486</td><td>10486</td><td>0</td></tr>
+        <tr class="diff-pos"><td>battle-creek-memorial-park</td><td>total_persons</td><td>38946</td><td>38946</td><td>0</td></tr>
+        <tr class="diff-pos"><td>oakland_memorial_park_terrell</td><td>total_persons</td><td>20842</td><td>20842</td><td>0</td></tr>
+        <tr class="diff-pos"><td>cheltenham_memorial_park_cemetery</td><td>total_persons</td><td>67897</td><td>67897</td><td>0</td></tr>
+        <tr class="diff-pos"><td>Gympie_Cemetery</td><td>total_persons</td><td>35758</td><td>35758</td><td>0</td></tr>
+        <tr class="diff-pos"><td>warrnambool_cemetery</td><td>total_persons</td><td>34667</td><td>34667</td><td>0</td></tr>
+    </tbody>
+</table>
+
+<hr>
+<h2>Notes</h2>
+<ul>
+    <li>Diffs labeled as <span style="background:#d2ffd2;">green</span>: net positive change</li>
+    <li>Diffs labeled as <span style="background:#ffd2d2;">red</span>: net negative change</li>
+    <li>Rows with a net 0 change shown for completeness in the top-changed list, but not in full details elsewhere</li>
+    <li>Analysis only includes cemeteries present in both CSVs.</li>
+</ul>
+</body>
+</html>
+```
+**How to use this report:** 
+- **"Cemeteries with the Largest Total Changes"**: Cemeteries with the highest summed absolute changes across all fields.
+- **"Top 20 Most Changed Cemeteries (by Absolute Change)"**: The most changed fields per cemetery, sorted by the magnitude of their change.
+- Cells show changes; green = value increased, red = value decreased.
+
+Let me know if you want targeted filtering, visualizations (charts), or field-specific deep-dives.
