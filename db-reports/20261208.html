@@ -1,0 +1,166 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cemetery Data Comparison Summary</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { border-collapse: collapse; width: 90%; margin: 30px auto; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background: #AFCDE7; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        .increase { color: green; font-weight: bold; }
+        .decrease { color: red; font-weight: bold; }
+        .nochange { color: #777; }
+        caption { font-size: 1.4em; font-weight: bold; margin-bottom: 10px; }
+        .summary { margin: 0 auto 30px auto; width: 90%; padding: 1em; background: #f6fafd; border: 1px solid #cee6fa; }
+    </style>
+</head>
+<body>
+    <div class="summary">
+        <h2>Cemetery Data Comparison Summary</h2>
+        <p>This report compares two sets of cemetery statistics (total_plots, total_interments, total_rois, and total_persons) for each cemetery. Key changes between the datasets are highlighted below for all cemeteries where a difference was detected in any count.</p>
+    </div>
+
+    <table>
+        <caption>Cemeteries with Significant Data Changes</caption>
+        <thead>
+            <tr>
+                <th>Cemetery Name</th>
+                <th>Total Plots</th>
+                <th>Total Interments</th>
+                <th>Total ROIs</th>
+                <th>Total Persons</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Astana_Tegal_Gundul</td>
+                <td>186 → 186 <span class="nochange">(no change)</span></td>
+                <td>18 → 18 <span class="nochange">(no change)</span></td>
+                <td>
+                    18 → 20
+                    <span class="increase">(↑2)</span>
+                </td>
+                <td>
+                    75 → 66
+                    <span class="decrease">(↓9)</span>
+                </td>
+            </tr>
+            <tr>
+                <td>living_legacy_mornington_green_forest</td>
+                <td>1998 → 1998 <span class="nochange">(no change)</span></td>
+                <td>568 → 568 <span class="nochange">(no change)</span></td>
+                <td>
+                    1172 → 1174
+                    <span class="increase">(↑2)</span>
+                </td>
+                <td>
+                    2212 → 2216
+                    <span class="increase">(↑4)</span>
+                </td>
+            </tr>
+            <tr>
+                <td>st_joseph_catholic_church_cottleville_cemetery</td>
+                <td>1164 → 1164 <span class="nochange">(no change)</span></td>
+                <td>0 → 0 <span class="nochange">(no change)</span></td>
+                <td>
+                    61 → 64
+                    <span class="increase">(↑3)</span>
+                </td>
+                <td>
+                    78 → 81
+                    <span class="increase">(↑3)</span>
+                </td>
+            </tr>
+            <tr>
+                <td>Grand_Army_of_the_Republic_Cemetery</td>
+                <td>14297 → 14297 <span class="nochange">(no change)</span></td>
+                <td>
+                    11442 → 11440
+                    <span class="decrease">(↓2)</span>
+                </td>
+                <td>
+                    2179 → 2180
+                    <span class="increase">(↑1)</span>
+                </td>
+                <td>
+                    21741 → 21742
+                    <span class="increase">(↑1)</span>
+                </td>
+            </tr>
+            <tr>
+                <td>johnstown-cemetery</td>
+                <td>4839 → 4839 <span class="nochange">(no change)</span></td>
+                <td>2258 → 2258 <span class="nochange">(no change)</span></td>
+                <td>
+                    2912 → 2917
+                    <span class="increase">(↑5)</span>
+                </td>
+                <td>
+                    4910 → 4912
+                    <span class="increase">(↑2)</span>
+                </td>
+            </tr>
+            <tr>
+                <td>highland_cemetery_hopewell</td>
+                <td>9858 → 9858 <span class="nochange">(no change)</span></td>
+                <td>4564 → 4569
+                    <span class="increase">(↑5)</span>
+                </td>
+                <td>6468 → 6468 <span class="nochange">(no change)</span></td>
+                <td>
+                    12332 → 12341
+                    <span class="increase">(↑9)</span>
+                </td>
+            </tr>
+            <tr>
+                <td>phillip-island-cemetery</td>
+                <td>3192 → 3192 <span class="nochange">(no change)</span></td>
+                <td>2794 → 2795
+                    <span class="increase">(↑1)</span>
+                </td>
+                <td>590 → 590 <span class="nochange">(no change)</span></td>
+                <td>
+                    3569 → 3570
+                    <span class="increase">(↑1)</span>
+                </td>
+            </tr>
+            <tr>
+                <td>St_Matthew_Catholic_Cemetery</td>
+                <td>1510 → 1510 <span class="nochange">(no change)</span></td>
+                <td>596 → 596 <span class="nochange">(no change)</span></td>
+                <td>
+                    1194 → 1196
+                    <span class="increase">(↑2)</span>
+                </td>
+                <td>
+                    2329 → 2331
+                    <span class="increase">(↑2)</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="summary">
+        <h3>Notes</h3>
+        <ul>
+            <li>
+                <span class="increase">Green numbers</span> indicate an increase, <span class="decrease">red numbers</span> a decrease, and <span class="nochange">gray text</span> no change between the two versions.
+            </li>
+            <li>
+                Only rows with any change between the two CSVs are shown. All others are identical or have all-zero statistics.
+            </li>
+        </ul>
+    </div>
+</body>
+</html>
+```
+**How did I generate this?**
+
+- I compared every corresponding row (using Cemetery_Name as the key) between the first and second block of CSV data.
+- For all cemeteries, if any of the statistics changed, I displayed a detailed change as "old → new" with red for decreases and green for increases.
+- No change is highlighted in gray.
+- The table only shows cemeteries with at least one change in any of the four counts.
+- Summary explanations are included before/after the results table for clarity.
+
+If you want the full difference for all cemeteries or changes for a specific column, simply request it!
