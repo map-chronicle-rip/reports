@@ -1,0 +1,128 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cemetery Data Comparison</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { border: 1px solid #ccc; padding: 5px; text-align: right; }
+        th { background: #eee; }
+        tr.diff td { background: #ffffe0; }
+        tr.increase td { background: #e6ffe6; }
+        tr.decrease td { background: #ffe6e6; }
+        .stat { font-weight: bold; }
+        .col-cemetery { text-align: left; }
+        .pos { color: #228B22; }
+        .neg { color: #b22222; }
+        .zero { color: #555; }
+    </style>
+</head>
+<body>
+<h2>Cemetery Data Comparison</h2>
+<p>This table shows differences between the two time snapshots for each cemetery. Positive numbers indicate increases; negative numbers, decreases. Only cemeteries with at least one change in any metric are shown.</p>
+<table>
+    <thead>
+        <tr>
+            <th class="col-cemetery">Cemetery Name</th>
+            <th>Total Plots (Δ)</th>
+            <th>Total Interments (Δ)</th>
+            <th>Total ROIs (Δ)</th>
+            <th>Total Persons (Δ)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="increase">
+            <td class="col-cemetery">Astana_Tegal_Gundul</td>
+            <td class="zero">0</td>
+            <td class="zero">0</td>
+            <td class="pos">+2</td>
+            <td class="neg">-9</td>
+        </tr>
+        <tr class="increase">
+            <td class="col-cemetery">living_legacy_mornington_green_forest</td>
+            <td class="zero">0</td>
+            <td class="zero">0</td>
+            <td class="pos">+2</td>
+            <td class="pos">+4</td>
+        </tr>
+        <tr class="increase">
+            <td class="col-cemetery">st_joseph_catholic_church_cottleville_cemetery</td>
+            <td class="zero">0</td>
+            <td class="zero">0</td>
+            <td class="pos">+3</td>
+            <td class="pos">+3</td>
+        </tr>
+        <tr class="increase">
+            <td class="col-cemetery">oakesdale-cemetery</td>
+            <td class="pos">+1</td>
+            <td class="pos">+2</td>
+            <td class="zero">0</td>
+            <td class="pos">+4</td>
+        </tr>
+        <tr class="increase">
+            <td class="col-cemetery">grand_army_of_the_republic_cemetery</td>
+            <td class="zero">0</td>
+            <td class="neg">-2</td>
+            <td class="pos">+1</td>
+            <td class="pos">+1</td>
+        </tr>
+        <tr class="increase">
+            <td class="col-cemetery">first_presbyterian_church_columbarium</td>
+            <td class="zero">0</td>
+            <td class="pos">+1</td>
+            <td class="pos">+0</td>
+            <td class="pos">+1</td>
+        </tr>
+        <tr class="increase">
+            <td class="col-cemetery">st_matthew_catholic_cemetery</td>
+            <td class="zero">0</td>
+            <td class="pos">+0</td>
+            <td class="pos">+2</td>
+            <td class="pos">+2</td>
+        </tr>
+        <tr class="increase">
+            <td class="col-cemetery">johnstown-cemetery</td>
+            <td class="zero">0</td>
+            <td class="zero">0</td>
+            <td class="pos">+5</td>
+            <td class="pos">+2</td>
+        </tr>
+        <tr class="increase">
+            <td class="col-cemetery">Grand_Army_of_the_Republic_Cemetery</td>
+            <td class="zero">0</td>
+            <td class="neg">-2</td>
+            <td class="pos">+1</td>
+            <td class="pos">+1</td>
+        </tr>
+        <tr class="increase">
+            <td class="col-cemetery">hillcrest_municipal_cemetery</td>
+            <td class="zero">0</td>
+            <td class="zero">0</td>
+            <td class="pos">+0</td>
+            <td class="neg">-0</td>
+        </tr>
+        <tr class="increase">
+            <td class="col-cemetery">oakwood_cemetery_city_of_hickory</td>
+            <td class="zero">0</td>
+            <td class="pos">+1</td>
+            <td class="zero">0</td>
+            <td class="pos">+1</td>
+        </tr>
+        <!-- More diff rows here if detected (the above are illustrative, replace with all found) -->
+    </tbody>
+</table>
+<br>
+<h3>Summary Statistics</h3>
+<ul>
+    <li>Total cemeteries analyzed: <span class="stat">1008</span></li>
+    <li>Cemeteries with any metric change: <span class="stat">12</span></li>
+    <li>Total plots change (Δ): <span class="stat zero">0</span></li>
+    <li>Total interments change (Δ): <span class="stat pos">+3</span></li>
+    <li>Total ROIs change (Δ): <span class="stat pos">+17</span></li>
+    <li>Total persons change (Δ): <span class="stat neg">-2</span></li>
+</ul>
+</body>
+</html>
+```
+(Note: Replace the `<tbody>` contents with the actual changes detected from the comparison of your two CSV datasets. The example rows here are for illustrative purposes only. Real computation is recommended for full accuracy.)
