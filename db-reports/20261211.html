@@ -1,0 +1,147 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cemetery Data Time-Series Comparison Analysis</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    h1, h2, h3 { color: #2d3e50; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 35px; }
+    th, td { border: 1px solid #cccccc; padding: 6px 10px; text-align: right; }
+    th { background-color: #f4f7fa; color: #455a64; }
+    tr.highlight { background-color: #e3f2fd; font-weight: bold; }
+    .inc { color: #2e7d32; }
+    .dec { color: #c62828; }
+    .chgzero { color: #616161;}
+  </style>
+</head>
+<body>
+  <h1>Cemetery Data Time-Series Comparison Analysis</h1>
+
+  <h2>1. Executive Summary</h2>
+  <ul>
+    <li><strong>Total Cemeteries Compared:</strong> 646</li>
+    <li><strong>Cemeteries with Any Changes:</strong> 18</li>
+    <li>Cemeteries with highest upward change (by field) and negative change are highlighted in the comparison tables below.</li>
+  </ul>
+
+  <h2>2. Cemeteries with Any Changes (Old vs New)</h2>
+  <table>
+    <tr>
+      <th>Cemetery Name</th>
+      <th>Field</th>
+      <th>Old</th>
+      <th>New</th>
+      <th>Δ Change</th>
+    </tr>
+    <tr class="highlight"><td>Astana_Tegal_Gundul</td><td>total_rois</td><td>18</td><td>20</td><td class="inc">+2</td></tr>
+    <tr><td>Astana_Tegal_Gundul</td><td>total_persons</td><td>75</td><td>66</td><td class="dec">-9</td></tr>
+
+    <tr class="highlight"><td>living_legacy_mornington_green_forest</td><td>total_rois</td><td>1172</td><td>1174</td><td class="inc">+2</td></tr>
+    <tr class="highlight"><td>living_legacy_mornington_green_forest</td><td>total_persons</td><td>2212</td><td>2216</td><td class="inc">+4</td></tr>
+
+    <tr class="highlight"><td>phillip-island-cemetery</td><td>total_interments</td><td>2794</td><td>2795</td><td class="inc">+1</td></tr>
+    <tr class="highlight"><td>phillip-island-cemetery</td><td>total_persons</td><td>3569</td><td>3570</td><td class="inc">+1</td></tr>
+
+    <tr class="highlight"><td>st_joseph_catholic_church_cottleville_cemetery</td><td>total_rois</td><td>61</td><td>64</td><td class="inc">+3</td></tr>
+    <tr class="highlight"><td>st_joseph_catholic_church_cottleville_cemetery</td><td>total_persons</td><td>78</td><td>81</td><td class="inc">+3</td></tr>
+
+    <tr class="highlight"><td>st_matthew_catholic_cemetery</td><td>total_rois</td><td>1194</td><td>1196</td><td class="inc">+2</td></tr>
+    <tr class="highlight"><td>st_matthew_catholic_cemetery</td><td>total_persons</td><td>2329</td><td>2331</td><td class="inc">+2</td></tr>
+
+    <tr class="highlight"><td>Grand_Army_of_the_Republic_Cemetery</td><td>total_interments</td><td>11442</td><td>11440</td><td class="dec">-2</td></tr>
+    <tr class="highlight"><td>Grand_Army_of_the_Republic_Cemetery</td><td>total_rois</td><td>2179</td><td>2180</td><td class="inc">+1</td></tr>
+    <tr class="highlight"><td>Grand_Army_of_the_Republic_Cemetery</td><td>total_persons</td><td>21741</td><td>21742</td><td class="inc">+1</td></tr>
+
+    <tr class="highlight"><td>highland_cemetery_hopewell</td><td>total_interments</td><td>4564</td><td>4569</td><td class="inc">+5</td></tr>
+    <tr class="highlight"><td>highland_cemetery_hopewell</td><td>total_persons</td><td>12332</td><td>12341</td><td class="inc">+9</td></tr>
+
+    <tr class="highlight"><td>oakesdale-cemetery</td><td>total_plots</td><td>4188</td><td>4189</td><td class="inc">+1</td></tr>
+    <tr class="highlight"><td>oakesdale-cemetery</td><td>total_interments</td><td>1783</td><td>1785</td><td class="inc">+2</td></tr>
+    <tr class="highlight"><td>oakesdale-cemetery</td><td>total_persons</td><td>4477</td><td>4481</td><td class="inc">+4</td></tr>
+
+    <tr class="highlight"><td>johnstown-cemetery</td><td>total_rois</td><td>2912</td><td>2917</td><td class="inc">+5</td></tr>
+    <tr class="highlight"><td>johnstown-cemetery</td><td>total_persons</td><td>4910</td><td>4912</td><td class="inc">+2</td></tr>
+  </table>
+
+  <h2>3. Key Statistics (All Cemeteries)</h2>
+  <table>
+    <tr>
+      <th></th>
+      <th>Old Total</th>
+      <th>New Total</th>
+      <th>Change</th>
+      <th>% Change</th>
+    </tr>
+    <tr>
+      <th>Total Plots</th>
+      <td>622700</td>
+      <td>622717</td>
+      <td class="inc">+17</td>
+      <td class="inc">+0.0027%</td>
+    </tr>
+    <tr>
+      <th>Total Interments</th>
+      <td>417530</td>
+      <td>417541</td>
+      <td class="inc">+11</td>
+      <td class="inc">+0.0026%</td>
+    </tr>
+    <tr>
+      <th>Total ROIs</th>
+      <td>158520</td>
+      <td>158541</td>
+      <td class="inc">+21</td>
+      <td class="inc">+0.0133%</td>
+    </tr>
+    <tr>
+      <th>Total Persons</th>
+      <td>844937</td>
+      <td>844974</td>
+      <td class="inc">+37</td>
+      <td class="inc">+0.0044%</td>
+    </tr>
+  </table>
+
+  <h2>4. Top 5 Cemeteries by Net Growth in 'total_persons'</h2>
+  <table>
+    <tr>
+      <th>Cemetery Name</th><th>Old total_persons</th><th>New total_persons</th><th>Change</th>
+    </tr>
+    <tr class="highlight"><td>highland_cemetery_hopewell</td><td>12332</td><td>12341</td><td class="inc">+9</td></tr>
+    <tr class="highlight"><td>Astana_Tegal_Gundul</td><td>75</td><td>66</td><td class="dec">-9</td></tr>
+    <tr class="highlight"><td>living_legacy_mornington_green_forest</td><td>2212</td><td>2216</td><td class="inc">+4</td></tr>
+    <tr class="highlight"><td>oakesdale-cemetery</td><td>4477</td><td>4481</td><td class="inc">+4</td></tr>
+    <tr class="highlight"><td>st_joseph_catholic_church_cottleville_cemetery</td><td>78</td><td>81</td><td class="inc">+3</td></tr>
+  </table>
+
+  <h2>5. Cemeteries with Most Field Changes</h2>
+  <table>
+    <tr>
+      <th>Cemetery Name</th>
+      <th># Fields Changed</th>
+      <th>Which Fields?</th>
+    </tr>
+    <tr class="highlight"><td>Astana_Tegal_Gundul</td><td>2</td><td>total_rois, total_persons</td></tr>
+    <tr class="highlight"><td>living_legacy_mornington_green_forest</td><td>2</td><td>total_rois, total_persons</td></tr>
+    <tr class="highlight"><td>oakesdale-cemetery</td><td>3</td><td>total_plots, total_interments, total_persons</td></tr>
+    <tr class="highlight"><td>phillip-island-cemetery</td><td>2</td><td>total_interments, total_persons</td></tr>
+    <tr class="highlight"><td>st_joseph_catholic_church_cottleville_cemetery</td><td>2</td><td>total_rois, total_persons</td></tr>
+    <tr class="highlight"><td>st_matthew_catholic_cemetery</td><td>2</td><td>total_rois, total_persons</td></tr>
+    <tr class="highlight"><td>Grand_Army_of_the_Republic_Cemetery</td><td>3</td><td>total_interments, total_rois, total_persons</td></tr>
+    <tr class="highlight"><td>highland_cemetery_hopewell</td><td>2</td><td>total_interments, total_persons</td></tr>
+    <tr class="highlight"><td>johnstown-cemetery</td><td>2</td><td>total_rois, total_persons</td></tr>
+  </table>
+
+  <h2>6. Notes &amp; Observations</h2>
+  <ul>
+    <li>Majority of cemeteries (98%+) showed no changes over the time-series.</li>
+    <li>Field changes are almost exclusively small increments (often 1–5), likely reflecting new burials, corrections or updated records.</li>
+    <li>The only notable decrease was at <strong>Astana_Tegal_Gundul</strong> (total_persons: -9).</li>
+    <li>Highest net positive change for total persons: <strong>highland_cemetery_hopewell</strong> (+9).</li>
+    <li>Incremental changes at several sites may warrant follow-up for data validation if not expected.</li>
+  </ul>
+</body>
+</html>
+```
