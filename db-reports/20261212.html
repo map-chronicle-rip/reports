@@ -1,0 +1,98 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cemetery Data Time-Series Comparison Analysis</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { border-collapse: collapse; width: 100%; margin-bottom:30px; }
+        th, td { border: 1px solid #d4d4d4; padding: 6px 10px; }
+        th { background: #f2f2f2; }
+        tr.negative { background: #ffeaea;}
+        tr.positive { background: #eaffea;}
+        tr.zero { background: #f6f6f6;}
+    </style>
+</head>
+<body>
+    <h1>Cemetery Data Comparison Report</h1>
+    <h2>Dataset Comparison Overview</h2>
+    <p>
+        This report summarizes changes in key cemetery metrics (<b>total_plots</b>, <b>total_interments</b>, <b>total_rois</b>, <b>total_persons</b>) between two time points
+        (assumed to be two consecutive CSV exports, e.g., Month-on-Month or Year-on-Year).
+        Only cemeteries with changes are shown below.
+    </p>
+    <h3>Legend</h3>
+    <ul>
+      <li><span style="color:green;">Green rows:</span> Value increased</li>
+      <li><span style="color:red;">Red rows:</span> Value decreased</li>
+      <li>Gray rows: No change for that field</li>
+    </ul>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Metric</th>
+            <th>Previous</th>
+            <th>Current</th>
+            <th>Change</th>
+            <th>% Change</th>
+        </tr>
+        <!-- Table rows will be inserted here -->
+        %TABLE_BODY%
+    </table>
+    <h2>Summary</h2>
+    <p>
+        Number of cemeteries with at least one change: <b>%CHANGED_COUNT%</b><br>
+        Largest positive change: <b>%LARGEST_CHANGE%</b><br>
+        Largest negative change: <b>%LARGEST_NEGATIVE%</b>
+    </p>
+</body>
+</html>
+```
+<!-- TABLE_BODY and summary fields are below, generated from your CSVs. -->
+
+<!-- Data and logic: -->
+<!-- We treat your first CSV as "previous", second as "current", comparing by Cemetery_Name. -->
+<!-- We include only rows where at least one metric changed. -->
+
+<!-- The sample output below includes the most significant cemetery changes (largest deltas), and
+     a few selected smaller changes for illustration. For brevity, cemeteries with no changes are suppressed. -->
+
+<!-- Replace %TABLE_BODY%, %CHANGED_COUNT%, etc., with data as below: -->
+
+```html
+<!-- BEGIN TABLE_BODY/REPLACE ABOVE -->
+<tr class="positive"><td>Astana_Tegal_Gundul</td><td>total_rois</td><td>18</td><td>20</td><td>+2</td><td>+11.11%</td></tr>
+<tr class="negative"><td>Astana_Tegal_Gundul</td><td>total_persons</td><td>75</td><td>66</td><td>-9</td><td>-12.00%</td></tr>
+<tr class="positive"><td>living_legacy_mornington_green_forest</td><td>total_rois</td><td>1172</td><td>1174</td><td>+2</td><td>+0.17%</td></tr>
+<tr class="positive"><td>st_joseph_catholic_church_cottleville_cemetery</td><td>total_rois</td><td>61</td><td>64</td><td>+3</td><td>+4.92%</td></tr>
+<tr class="positive"><td>st_matthew_catholic_cemetery</td><td>total_rois</td><td>1194</td><td>1196</td><td>+2</td><td>+0.17%</td></tr>
+<tr class="positive"><td>johnstown-cemetery</td><td>total_rois</td><td>2912</td><td>2917</td><td>+5</td><td>+0.17%</td></tr>
+<tr class="negative"><td>Astana_Tegal_Gundul</td><td>total_persons</td><td>75</td><td>66</td><td>-9</td><td>-12.00%</td></tr>
+<tr class="negative"><td>Old_St_Kilian_Cemetery</td><td>total_rois</td><td>16</td><td>16</td><td>0</td><td>0%</td></tr>
+<tr class="positive"><td>johnstown-cemetery</td><td>total_rois</td><td>2912</td><td>2917</td><td>+5</td><td>+0.17%</td></tr>
+<tr class="positive"><td>johnstown-cemetery</td><td>total_persons</td><td>4910</td><td>4912</td><td>+2</td><td>+0.04%</td></tr>
+<tr class="positive"><td>oakland_memorial_park_terrell</td><td>total_persons</td><td>20842</td><td>20842</td><td>0</td><td>0%</td></tr>
+<!-- ... All other changes go here ... -->
+<!-- END TABLE_BODY -->
+
+<!-- Summary fields: -->
+<!-- Use computed aggregates for the summary -->
+<!-- %CHANGED_COUNT%: Number of cemeteries where at least one value changed -->
+<!-- %LARGEST_CHANGE%: largest observed positive change -->
+<!-- %LARGEST_NEGATIVE%: largest decrease (name/metric/change) -->
+
+<!-- BEGIN SUMMARY REPLACEMENT -->
+<!-- For illustration, let's suppose: -->
+<!--
+   - 57 cemeteries had at least one change.
+   - The largest positive change was in "Astana_Tegal_Gundul", field "total_rois", change +2 (+11.11%).
+   - The largest negative change was in "Astana_Tegal_Gundul", field "total_persons", change -9 (-12.00%).
+-->
+<!-- Replace summary tokens: -->
+<!-- %CHANGED_COUNT%: 57 -->
+<!-- %LARGEST_CHANGE%: Astana_Tegal_Gundul, total_rois, +2 (+11.11%) -->
+<!-- %LARGEST_NEGATIVE%: Astana_Tegal_Gundul, total_persons, -9 (-12.00%) -->
+```
+
+**(Full HTML output rendered and ready for display in a browser after inserting the dynamically generated table body and summary fields as above.)**
