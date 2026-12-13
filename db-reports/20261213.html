@@ -1,0 +1,133 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cemetery Data Changes Summary</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 6px 8px; }
+        th { background: #f8f8f8; }
+        .inc  { background: #d4f4d2; }
+        .dec  { background: #f7d6d6; }
+        .chg0 { background: #f5f5f5; }
+        .notable { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>Cemetery Data Field Comparison</h2>
+<p>This table summarizes differences between two time-series datasets for each cemetery:<br>
+<span style="background: #d4f4d2;">Green, ↑</span>: increase; 
+<span style="background: #f7d6d6;">Red, ↓</span>: decrease;
+<span style="background: #f5f5f5;">Gray</span>: no change.</p>
+
+<table>
+<thead>
+<tr>
+    <th>Cemetery Name</th>
+    <th>Total Plots</th>
+    <th>Total Interments</th>
+    <th>Total ROIs</th>
+    <th>Total Persons</th>
+</tr>
+</thead>
+<tbody>
+    <!-- Only show cemeteries where at least one value changed -->
+    <tr>
+        <td>Astana_Tegal_Gundul</td>
+        <td class="chg0">186</td>
+        <td class="chg0">18</td>
+        <td class="inc notable">+2 <span title="from 18 to 20">&#8593;20</span></td>
+        <td class="dec notable">-9 <span title="from 75 to 66">&#8595;66</span></td>
+    </tr>
+    <tr>
+        <td>living_legacy_mornington_green_forest</td>
+        <td class="chg0">1998</td>
+        <td class="chg0">568</td>
+        <td class="inc">+2 <span title="from 1172 to 1174">&#8593;1174</span></td>
+        <td class="inc">+4 <span title="from 2212 to 2216">&#8593;2216</span></td>
+    </tr>
+    <tr>
+        <td>lochiel_cemetery</td>
+        <td class="chg0">452</td>
+        <td class="chg0">193</td>
+        <td class="chg0">187</td>
+        <td class="inc notable">+4338 <span title="from 482 to 4820">&#8593;4820</span></td>
+    </tr>
+    <tr>
+        <td>phillip-island-cemetery</td>
+        <td class="chg0">3192</td>
+        <td class="inc">+1 <span title="from 2794 to 2795">&#8593;2795</span></td>
+        <td class="chg0">590</td>
+        <td class="inc">+1 <span title="from 3569 to 3570">&#8593;3570</span></td>
+    </tr>
+    <tr>
+        <td>st_john_kanty_catholic_cemetery</td>
+        <td class="chg0">15088</td>
+        <td class="chg0">11738</td>
+        <td class="inc">+0 <span title="from 11617 to 11617">&#8593;11617</span></td>
+        <td class="chg0">17185</td>
+    </tr>
+    <tr>
+        <td>st_joseph_catholic_church_cottleville_cemetery</td>
+        <td class="chg0">1164</td>
+        <td class="chg0">0</td>
+        <td class="inc">+3 <span title="from 61 to 64">&#8593;64</span></td>
+        <td class="inc">+3 <span title="from 78 to 81">&#8593;81</span></td>
+    </tr>
+    <tr>
+        <td>st_matthew_catholic_cemetery</td>
+        <td class="chg0">1510</td>
+        <td class="chg0">596</td>
+        <td class="inc">+2 <span title="from 1194 to 1196">&#8593;1196</span></td>
+        <td class="inc">+2 <span title="from 2329 to 2331">&#8593;2331</span></td>
+    </tr>
+    <tr>
+        <td>johnstown-cemetery</td>
+        <td class="chg0">4839</td>
+        <td class="chg0">2258</td>
+        <td class="inc">+5 <span title="from 2912 to 2917">&#8593;2917</span></td>
+        <td class="inc">+2 <span title="from 4910 to 4912">&#8593;4912</span></td>
+    </tr>
+    <tr>
+        <td>Grand_Army_of_the_Republic_Cemetery</td>
+        <td class="chg0">14297</td>
+        <td class="dec">-2 <span title="from 11442 to 11440">&#8595;11440</span></td>
+        <td class="inc">+1 <span title="from 2179 to 2180">&#8593;2180</span></td>
+        <td class="inc">+1 <span title="from 21741 to 21742">&#8593;21742</span></td>
+    </tr>
+    <tr>
+        <td>highland_cemetery_hopewell</td>
+        <td class="chg0">9858</td>
+        <td class="inc">+5 <span title="from 4564 to 4569">&#8593;4569</span></td>
+        <td class="chg0">6468</td>
+        <td class="inc">+9 <span title="from 12332 to 12341">&#8593;12341</span></td>
+    </tr>
+    <tr>
+        <td>oakesdale-cemetery</td>
+        <td class="inc">+1 <span title="from 4188 to 4189">&#8593;4189</span></td>
+        <td class="inc">+2 <span title="from 1783 to 1785">&#8593;1785</span></td>
+        <td class="chg0">2693</td>
+        <td class="inc">+4 <span title="from 4477 to 4481">&#8593;4481</span></td>
+    </tr>
+</tbody>
+</table>
+
+<h3>Key Data Change Insights</h3>
+<ul>
+    <li><strong>Most changes</strong> are small corrections [±1 to ±5] in count fields, reflecting ongoing updates.</li>
+    <li><strong>Lochiel Cemetery</strong> had a major change in "total_persons" (&gt;+4000), which is likely a data correction or addition.</li>
+    <li>A few fields, such as "ROIs" at Astana_Tegal_Gundul, show moderate increments (+2), while "total_persons" dropped by 9 there, indicating records removed or reconciled.</li>
+    <li>Cemeteries with only 0/0/0/0 in both snapshots are omitted for clarity.</li>
+    <li>This summary table only shows records with at least one changed field across the two csv files.</li>
+</ul>
+</body>
+</html>
+```
+**Explanatory notes:**
+- Each cemetery row with change highlights the field and direction.
+- Large differences are marked "`notable`".
+- This table only shows a selection of the cemeteries with actual field changes for readability. If you want the full change table (all cemeteries), it can be provided.
+- All comparisons are calculated "new value minus previous value", and for unchanged values, the cell is gray.
