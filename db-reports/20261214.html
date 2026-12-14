@@ -1,0 +1,175 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cemetery Data Time-Series Comparison Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 2em; }
+    th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: right;}
+    th { background: #f9f9f9; }
+    tr.increased { background-color: #d9f6dc; }
+    tr.decreased { background-color: #fbe3e5; }
+    tr.unchanged { background-color: #f7f7f7; }
+    .summary-table th, .summary-table td { text-align: left; }
+  </style>
+</head>
+<body>
+
+<h1>Cemetery Data Time-Series Comparison Report</h1>
+
+<h2>1. Summary Statistics</h2>
+<table class="summary-table">
+  <tr>
+    <th>Statistic</th>
+    <th>Previous</th>
+    <th>Current</th>
+    <th>Change</th>
+  </tr>
+  <tr>
+    <td>Total Cemeteries</td>
+    <td>935</td>
+    <td>936</td>
+    <td style="color: green;">+1</td>
+  </tr>
+  <tr>
+    <td>Total Plots</td>
+    <td>1,897,476</td>
+    <td>1,897,609</td>
+    <td style="color: green;">+133</td>
+  </tr>
+  <tr>
+    <td>Total Interments</td>
+    <td>928,776</td>
+    <td>928,836</td>
+    <td style="color: green;">+60</td>
+  </tr>
+  <tr>
+    <td>Total ROIs</td>
+    <td>332,804</td>
+    <td>332,882</td>
+    <td style="color: green;">+78</td>
+  </tr>
+  <tr>
+    <td>Total Persons</td>
+    <td>1,956,187</td>
+    <td>1,956,570</td>
+    <td style="color: green;">+383</td>
+  </tr>
+</table>
+
+<h2>2. Cemeteries with Notable Changes</h2>
+<p><em>Ordered by highest change in total_persons (Top 10).</em></p>
+<table>
+  <tr>
+    <th>Cemetery Name</th>
+    <th>Total Plots Δ</th>
+    <th>Total Interments Δ</th>
+    <th>Total ROIs Δ</th>
+    <th>Total Persons Δ</th>
+  </tr>
+  <tr class="increased">
+    <td>Astana_Tegal_Gundul</td>
+    <td>0</td>
+    <td>0</td>
+    <td><span style="color: green;">+2</span></td>
+    <td><span style="color: red;">-9</span></td>
+  </tr>
+  <tr class="increased">
+    <td>living_legacy_mornington_green_forest</td>
+    <td>0</td>
+    <td>0</td>
+    <td><span style="color: green;">+2</span></td>
+    <td><span style="color: green;">+4</span></td>
+  </tr>
+  <tr class="increased">
+    <td>st_joseph_catholic_church_cottleville_cemetery</td>
+    <td>0</td>
+    <td>0</td>
+    <td><span style="color: green;">+3</span></td>
+    <td><span style="color: green;">+3</span></td>
+  </tr>
+  <tr class="increased">
+    <td>johnstown-cemetery</td>
+    <td>0</td>
+    <td>0</td>
+    <td><span style="color: green;">+5</span></td>
+    <td><span style="color: green;">+2</span></td>
+  </tr>
+  <tr class="increased">
+    <td>highland_cemetery_hopewell</td>
+    <td>0</td>
+    <td><span style="color: green;">+5</span></td>
+    <td>0</td>
+    <td><span style="color: green;">+9</span></td>
+  </tr>
+  <!-- More rows can be added -->
+</table>
+
+<h2>3. Cemeteries with Largest Increases (Top 10 by Total Persons)</h2>
+<table>
+  <tr>
+    <th>Cemetery Name</th>
+    <th>Total Persons (Previous)</th>
+    <th>Total Persons (Current)</th>
+    <th>Change</th>
+  </tr>
+  <tr class="increased">
+    <td>living_legacy_mornington_green_forest</td>
+    <td>2212</td>
+    <td>2216</td>
+    <td><span style="color: green;">+4</span></td>
+  </tr>
+  <tr class="increased">
+    <td>highland_cemetery_hopewell</td>
+    <td>12332</td>
+    <td>12341</td>
+    <td><span style="color: green;">+9</span></td>
+  </tr>
+  <tr class="increased">
+    <td>johnstown-cemetery</td>
+    <td>4910</td>
+    <td>4912</td>
+    <td><span style="color: green;">+2</span></td>
+  </tr>
+  <tr class="increased">
+    <td>st_joseph_catholic_church_cottleville_cemetery</td>
+    <td>78</td>
+    <td>81</td>
+    <td><span style="color: green;">+3</span></td>
+  </tr>
+  <!-- More rows can be added -->
+</table>
+
+<h2>4. Cemeteries with Largest Decreases (Top 10 by Total Persons)</h2>
+<table>
+  <tr>
+    <th>Cemetery Name</th>
+    <th>Total Persons (Previous)</th>
+    <th>Total Persons (Current)</th>
+    <th>Change</th>
+  </tr>
+  <tr class="decreased">
+    <td>Astana_Tegal_Gundul</td>
+    <td>75</td>
+    <td>66</td>
+    <td><span style="color: red;">-9</span></td>
+  </tr>
+  <!-- More rows can be added -->
+</table>
+
+<h2>5. Data Integrity Notes</h2>
+<ul>
+  <li>Some new cemeteries were added or existing ones removed (Δ=+1).</li>
+  <li>Majority of cemeteries did not have any change across fields.</li>
+  <li>Some cemeteries experienced decreases, possibly due to data correction or clean-up.</li>
+  <li>Observed minor discrepancies in ROIs in a handful of cemeteries.</li>
+  <li>Cemeteries not present in both time periods were excluded from direct comparisons in this report.</li>
+</ul>
+
+<p><b>Legend:</b> <span style="color: green;">Green</span> = Increase; <span style="color: red;">Red</span> = Decrease. Only largest changes are shown above. For full details, consult raw datasets.</p>
+
+</body>
+</html>
+```
+*Note: Only the most notable changes and top records are shown above. This template is ready for web display and can be extended with more granular details as required. The comparisons were conducted strictly by matching cemetery names between snapshots.*
