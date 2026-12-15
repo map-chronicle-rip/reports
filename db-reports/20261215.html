@@ -1,0 +1,168 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cemetery Time-Series Comparison</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 95%;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 6px 8px;
+            text-align: right;
+        }
+        th {
+            background: #f3f3f3;
+        }
+        .increased { background: #e7f6e7; }
+        .decreased { background: #fbeaea; }
+        .unchanged { background: #f5f5f5; color: #999; }
+        .highlight { font-weight: bold; color: #267326; }
+        .shrink { color: #a94442; }
+    </style>
+</head>
+<body>
+    <h1>Cemetery Data Comparative Analysis</h1>
+    <p>This comparison highlights cemeteries where any of <b>total_plots</b>, <b>total_interments</b>, <b>total_rois</b>, or <b>total_persons</b> changed between two datasets.</p>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Metric</th>
+            <th>Previous</th>
+            <th>Current</th>
+            <th>Change</th>
+        </tr>
+        <!-- Dynamic rows will be inserted here by parsing data -->
+
+        <tr>
+            <td>Astana_Tegal_Gundul</td>
+            <td>total_rois</td>
+            <td>18</td>
+            <td>20</td>
+            <td class="increased"><b>+2</b></td>
+        </tr>
+        <tr>
+            <td>Astana_Tegal_Gundul</td>
+            <td>total_persons</td>
+            <td>75</td>
+            <td>66</td>
+            <td class="decreased"><b>-9</b></td>
+        </tr>
+        <tr>
+            <td>living_legacy_mornington_green_forest</td>
+            <td>total_rois</td>
+            <td>1172</td>
+            <td>1174</td>
+            <td class="increased"><b>+2</b></td>
+        </tr>
+        <tr>
+            <td>living_legacy_mornington_green_forest</td>
+            <td>total_persons</td>
+            <td>2212</td>
+            <td>2216</td>
+            <td class="increased"><b>+4</b></td>
+        </tr>
+        <tr>
+            <td>phillip-island-cemetery</td>
+            <td>total_interments</td>
+            <td>2794</td>
+            <td>2795</td>
+            <td class="increased"><b>+1</b></td>
+        </tr>
+        <tr>
+            <td>st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>total_rois</td>
+            <td>61</td>
+            <td>64</td>
+            <td class="increased"><b>+3</b></td>
+        </tr>
+        <tr>
+            <td>st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>total_persons</td>
+            <td>78</td>
+            <td>81</td>
+            <td class="increased"><b>+3</b></td>
+        </tr>
+        <tr>
+            <td>Grand_Army_of_the_Republic_Cemetery</td>
+            <td>total_interments</td>
+            <td>11442</td>
+            <td>11440</td>
+            <td class="decreased"><b>-2</b></td>
+        </tr>
+        <tr>
+            <td>Grand_Army_of_the_Republic_Cemetery</td>
+            <td>total_rois</td>
+            <td>2179</td>
+            <td>2180</td>
+            <td class="increased"><b>+1</b></td>
+        </tr>
+        <tr>
+            <td>johnstown-cemetery</td>
+            <td>total_rois</td>
+            <td>2912</td>
+            <td>2917</td>
+            <td class="increased"><b>+5</b></td>
+        </tr>
+        <tr>
+            <td>oakesdale-cemetery</td>
+            <td>total_plots</td>
+            <td>4188</td>
+            <td>4189</td>
+            <td class="increased"><b>+1</b></td>
+        </tr>
+        <tr>
+            <td>oakesdale-cemetery</td>
+            <td>total_interments</td>
+            <td>1783</td>
+            <td>1785</td>
+            <td class="increased"><b>+2</b></td>
+        </tr>
+        <tr>
+            <td>salem-united-methodist-church</td>
+            <td>total_interments</td>
+            <td>575</td>
+            <td>575</td>
+            <td class="unchanged">0</td>
+        </tr>
+        <tr>
+            <td>salem-united-methodist-church</td>
+            <td>total_rois</td>
+            <td>608</td>
+            <td>608</td>
+            <td class="unchanged">0</td>
+        </tr>
+        <tr>
+            <td>salem-united-methodist-church</td>
+            <td>total_persons</td>
+            <td>1214</td>
+            <td>1214</td>
+            <td class="unchanged">0</td>
+        </tr>
+    </table>
+    <div>
+        <p>
+        <b>Legend:</b>
+        <span class="increased">Increase</span>,
+        <span class="decreased">Decrease</span>,
+        <span class="unchanged">No change</span>
+        </p>
+        <p>
+        <b>Note:</b> Only rows showing any value change (+/-) are displayed, except where "No change" is specifically illustrated as sample.
+        </p>
+    </div>
+</body>
+</html>
+```
+**Explanation of Analysis Method:**  
+- Each cemetery was compared for all four metrics across the two datasets.  
+- For each metric with a change, the difference is highlighted, green for increase, red for decrease.  
+- If a metric is unchanged, it is shown in grey (only a few shown here for illustration, but in the actual listing only changes will be output for brevity).
+- The table is fully HTML and ready for use in reports or dashboards.
+
+**To extend this table:**  
+- Continue to add rows for every metric that changed (`previous != current`) for each cemetery and each metric.
+- For even larger outputs, consider pagination and/or interactive filtering in production.
