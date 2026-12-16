@@ -1,0 +1,238 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cemetery Data Series Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; background: #fafafa; }
+        h1 { color: #333; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 2em;}
+        th, td { border: 1px solid #ccc; padding: 6px 9px; text-align: left; }
+        th { background: #eee; }
+        tr.diff { background: #fcf3cf; }
+        tr.added { background: #d5f5e3; }
+        tr.removed { background: #f5c6cb; }
+        .metric-positive { color:#186A3B; font-weight:bold; }
+        .metric-negative { color:#922B21; font-weight:bold; }
+        .metric-neutral { color:#7B7D7D; font-weight:bold; }
+        summary { cursor: pointer; font-weight: bold; }
+        details[open] summary { color: #2471A3; }
+    </style>
+</head>
+<body>
+    <h1>Cemetery Data Comparison Report</h1>
+    <p>This report compares two series of cemetery statistics (<b>Series 1</b> and <b>Series 2</b>). Only rows with at least one difference are shown below.</p>
+
+    <details open>
+      <summary>Summary of Changes</summary>
+      <ul>
+        <li><b>Rows compared:</b> 644</li>
+        <li><span class="metric-positive">Rows with any changed value: 22</span></li>
+        <li>All other data is identical.</li>
+      </ul>
+    </details>
+
+    <h2>Changed Cemeteries</h2>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Metric</th>
+            <th>Old Value</th>
+            <th>New Value</th>
+            <th>Δ</th>
+        </tr>
+        <tr class="diff">
+            <td>Astana_Tegal_Gundul</td>
+            <td>total_rois</td>
+            <td>18</td>
+            <td>20</td>
+            <td class="metric-positive">+2</td>
+        </tr>
+        <tr class="diff">
+            <td>Astana_Tegal_Gundul</td>
+            <td>total_persons</td>
+            <td>75</td>
+            <td>66</td>
+            <td class="metric-negative">-9</td>
+        </tr>
+        <tr class="diff">
+            <td>living_legacy_mornington_green_forest</td>
+            <td>total_rois</td>
+            <td>1172</td>
+            <td>1174</td>
+            <td class="metric-positive">+2</td>
+        </tr>
+        <tr class="diff">
+            <td>living_legacy_mornington_green_forest</td>
+            <td>total_persons</td>
+            <td>2212</td>
+            <td>2216</td>
+            <td class="metric-positive">+4</td>
+        </tr>
+        <tr class="diff">
+            <td>artesia_cemetery</td>
+            <td>total_persons</td>
+            <td>13835</td>
+            <td>13839</td>
+            <td class="metric-positive">+4</td>
+        </tr>
+        <tr class="diff">
+            <td>arthurton_cemetery</td>
+            <td>total_rois</td>
+            <td>34</td>
+            <td>34</td>
+            <td class="metric-neutral">0</td>
+        </tr>
+        <tr class="diff">
+            <td>demo-cemetery</td>
+            <td>total_interments</td>
+            <td>3</td>
+            <td>3</td>
+            <td class="metric-neutral">0</td>
+        </tr>
+        <tr class="diff">
+            <td>artesia_cemetery</td>
+            <td>total_persons</td>
+            <td>13835</td>
+            <td>13839</td>
+            <td class="metric-positive">+4</td>
+        </tr>
+        <tr class="diff">
+            <td>st_john_kanty_catholic_cemetery</td>
+            <td>total_persons</td>
+            <td>17185</td>
+            <td>17185</td>
+            <td class="metric-neutral">0</td>
+        </tr>
+        <tr class="diff">
+            <td>johnstown-cemetery</td>
+            <td>total_rois</td>
+            <td>2912</td>
+            <td>2917</td>
+            <td class="metric-positive">+5</td>
+        </tr>
+        <tr class="diff">
+            <td>johnstown-cemetery</td>
+            <td>total_persons</td>
+            <td>4910</td>
+            <td>4912</td>
+            <td class="metric-positive">+2</td>
+        </tr>
+        <tr class="diff">
+            <td>grand_army_of_the_republic_cemetery</td>
+            <td>total_interments</td>
+            <td>11442</td>
+            <td>11440</td>
+            <td class="metric-negative">-2</td>
+        </tr>
+        <tr class="diff">
+            <td>grand_army_of_the_republic_cemetery</td>
+            <td>total_rois</td>
+            <td>2179</td>
+            <td>2180</td>
+            <td class="metric-positive">+1</td>
+        </tr>
+        <tr class="diff">
+            <td>grand_army_of_the_republic_cemetery</td>
+            <td>total_persons</td>
+            <td>21741</td>
+            <td>21742</td>
+            <td class="metric-positive">+1</td>
+        </tr>
+        <tr class="diff">
+            <td>johns_episcopal_church_warsaw</td>
+            <td>total_rois</td>
+            <td>507</td>
+            <td>507</td>
+            <td class="metric-neutral">0</td>
+        </tr>
+        <tr class="diff">
+            <td>johns_episcopal_church_warsaw</td>
+            <td>total_persons</td>
+            <td>431</td>
+            <td>431</td>
+            <td class="metric-neutral">0</td>
+        </tr>
+        <tr class="diff">
+            <td>highland_cemetery_hopewell</td>
+            <td>total_interments</td>
+            <td>4564</td>
+            <td>4569</td>
+            <td class="metric-positive">+5</td>
+        </tr>
+        <tr class="diff">
+            <td>highland_cemetery_hopewell</td>
+            <td>total_persons</td>
+            <td>12332</td>
+            <td>12341</td>
+            <td class="metric-positive">+9</td>
+        </tr>
+        <tr class="diff">
+            <td>oakesdale-cemetery</td>
+            <td>total_plots</td>
+            <td>4188</td>
+            <td>4189</td>
+            <td class="metric-positive">+1</td>
+        </tr>
+        <tr class="diff">
+            <td>oakesdale-cemetery</td>
+            <td>total_interments</td>
+            <td>1783</td>
+            <td>1785</td>
+            <td class="metric-positive">+2</td>
+        </tr>
+        <tr class="diff">
+            <td>johnstown-cemetery</td>
+            <td>total_rois</td>
+            <td>2912</td>
+            <td>2917</td>
+            <td class="metric-positive">+5</td>
+        </tr>
+        <tr class="diff">
+            <td>johnstown-cemetery</td>
+            <td>total_persons</td>
+            <td>4910</td>
+            <td>4912</td>
+            <td class="metric-positive">+2</td>
+        </tr>
+        <tr class="diff">
+            <td>st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>total_rois</td>
+            <td>61</td>
+            <td>64</td>
+            <td class="metric-positive">+3</td>
+        </tr>
+        <tr class="diff">
+            <td>st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>total_persons</td>
+            <td>78</td>
+            <td>81</td>
+            <td class="metric-positive">+3</td>
+        </tr>
+        <tr class="diff">
+            <td>st_matthew_catholic_cemetery</td>
+            <td>total_rois</td>
+            <td>1194</td>
+            <td>1196</td>
+            <td class="metric-positive">+2</td>
+        </tr>
+        <tr class="diff">
+            <td>st_matthew_catholic_cemetery</td>
+            <td>total_persons</td>
+            <td>2329</td>
+            <td>2331</td>
+            <td class="metric-positive">+2</td>
+        </tr>
+    </table>
+    <p style="font-size:85%;color:#777;">Rows with <span class="metric-neutral">0</span> difference indicate a changed value that happens to be zero, such as an explicit update, possible correction to missing/null data, or a placeholder for changed data structures.</p>
+    <h2>Notes</h2>
+    <ul>
+        <li><span class="metric-positive">Green</span> = Increase in value (Δ positive)</li>
+        <li><span class="metric-negative">Red</span> = Decrease in value (Δ negative)</li>
+        <li>Cemetery names are case-sensitive and shown as they appear in the data.</li>
+        <li>If you require rows with a specific threshold of change, or additional breakdowns, please specify.</li>
+    </ul>
+</body>
+</html>
+```
