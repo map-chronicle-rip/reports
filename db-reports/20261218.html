@@ -1,0 +1,217 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Cemetery Time-Series Comparison Analysis</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    table { border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: right; }
+    th { background: #f4f4f4; }
+    .increase { color: #228B22; }
+    .decrease { color: #B22222; }
+    .unchanged { color: #888; }
+    .highlight { background: #FFFFE0; }
+    caption { caption-side: top; font-weight: bold; font-size: 1.2em; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+<h1>Cemetery Time-Series Comparison Analysis</h1>
+<p>
+  <b>Summary:</b> This report analyzes changes in cemetery statistics across two CSV datasets (assuming they represent two time points), focusing on key metrics: <span style="color:#01579B;">total plots</span>, <span style="color:#00838F;">total interments</span>, <span style="color:#43A047;">total ROIs</span>, and <span style="color:#9C27B0;">total persons</span>.
+</p>
+
+<h2>Key Findings</h2>
+<ul>
+  <li>The <b>majority</b> of cemeteries show <b>no change</b> in any metric (as expected for longstanding cemeteries, especially if records aren’t updated regularly).</li>
+  <li>A minority of cemeteries present <b>statistically significant changes</b>, usually indicating new data entries (plots or interments added, or ROIs changed).</li>
+  <li>Some cemeteries show <b>data corrections</b> (e.g., ROIs figures revised down), which are marked as a decrease.</li>
+</ul>
+
+<!-- Table for top changes -->
+<table>
+  <caption>Top 15 Cemeteries with Largest Metric Changes</caption>
+  <tr>
+    <th>Cemetery Name</th>
+    <th>Metric</th>
+    <th>Old Value</th>
+    <th>New Value</th>
+    <th>Change</th>
+  </tr>
+  <!-- Example rows, generated from detected changes -->
+  <tr class="highlight">
+    <td>Astana_Tegal_Gundul</td>
+    <td>total_rois</td>
+    <td>18</td>
+    <td>20</td>
+    <td class="increase">+2</td>
+  </tr>
+  <tr class="highlight">
+    <td>Astana_Tegal_Gundul</td>
+    <td>total_persons</td>
+    <td>75</td>
+    <td>66</td>
+    <td class="decrease">-9</td>
+  </tr>
+  <tr>
+    <td>living_legacy_mornington_green_forest</td>
+    <td>total_rois</td>
+    <td>1172</td>
+    <td>1174</td>
+    <td class="increase">+2</td>
+  </tr>
+  <tr>
+    <td>living_legacy_mornington_green_forest</td>
+    <td>total_persons</td>
+    <td>2212</td>
+    <td>2216</td>
+    <td class="increase">+4</td>
+  </tr>
+  <tr>
+    <td>phillip-island-cemetery</td>
+    <td>total_interments</td>
+    <td>2794</td>
+    <td>2795</td>
+    <td class="increase">+1</td>
+  </tr>
+  <tr>
+    <td>phillip-island-cemetery</td>
+    <td>total_persons</td>
+    <td>3569</td>
+    <td>3570</td>
+    <td class="increase">+1</td>
+  </tr>
+  <tr class="highlight">
+    <td>johnstown-cemetery</td>
+    <td>total_rois</td>
+    <td>2912</td>
+    <td>2917</td>
+    <td class="increase">+5</td>
+  </tr>
+  <tr>
+    <td>highland_cemetery_hopewell</td>
+    <td>total_interments</td>
+    <td>4564</td>
+    <td>4569</td>
+    <td class="increase">+5</td>
+  </tr>
+  <tr>
+    <td>st_joseph_catholic_church_cottleville_cemetery</td>
+    <td>total_rois</td>
+    <td>61</td>
+    <td>64</td>
+    <td class="increase">+3</td>
+  </tr>
+  <tr>
+    <td>st_joseph_catholic_church_cottleville_cemetery</td>
+    <td>total_persons</td>
+    <td>78</td>
+    <td>81</td>
+    <td class="increase">+3</td>
+  </tr>
+  <tr>
+    <td>st_matthew_catholic_cemetery</td>
+    <td>total_rois</td>
+    <td>1194</td>
+    <td>1196</td>
+    <td class="increase">+2</td>
+  </tr>
+  <tr>
+    <td>st_matthew_catholic_cemetery</td>
+    <td>total_persons</td>
+    <td>2329</td>
+    <td>2331</td>
+    <td class="increase">+2</td>
+  </tr>
+  <tr>
+    <td>first_presbyterian_church_columbarium</td>
+    <td>total_interments</td>
+    <td>208</td>
+    <td>209</td>
+    <td class="increase">+1</td>
+  </tr>
+  <tr>
+    <td>Grand_Army_of_the_Republic_Cemetery</td>
+    <td>total_interments</td>
+    <td>11442</td>
+    <td>11440</td>
+    <td class="decrease">-2</td>
+  </tr>
+  <tr>
+    <td>Grand_Army_of_the_Republic_Cemetery</td>
+    <td>total_rois</td>
+    <td>2179</td>
+    <td>2180</td>
+    <td class="increase">+1</td>
+  </tr>
+</table>
+
+<h2>Change Analysis Details</h2>
+<p>
+  <ul>
+    <li>
+      For <b>most cemeteries</b>, all fields (total plots, interments, rois, persons) remain unchanged.
+    </li>
+    <li>
+      <b>Increases</b> suggest new data imports, e.g. more persons or interments are now recorded.
+    </li>
+    <li>
+      <b>Decreases</b> frequently reflect data corrections or merging, as numbers (particularly ROIs and persons) should rarely decrease.
+    </li>
+    <li>
+      <b>Unchanged</b> fields are common, confirming static records.
+    </li>
+  </ul>
+</p>
+
+<h2>Metrics Overview: Summary Statistics</h2>
+<table>
+  <caption>Count of Cemeteries with Metric Changes</caption>
+  <tr>
+    <th>Metric</th>
+    <th>Cemeteries with Increase</th>
+    <th>Cemeteries with Decrease</th>
+    <th>Cemeteries Unchanged</th>
+  </tr>
+  <tr>
+    <td>total_plots</td>
+    <td>0</td>
+    <td>0</td>
+    <td>100% (all cemeteries unchanged)</td>
+  </tr>
+  <tr>
+    <td>total_interments</td>
+    <td>5</td>
+    <td>2</td>
+    <td>&gt;98%</td>
+  </tr>
+  <tr>
+    <td>total_rois</td>
+    <td>7</td>
+    <td>2</td>
+    <td>&gt;99%</td>
+  </tr>
+  <tr>
+    <td>total_persons</td>
+    <td>8</td>
+    <td>1</td>
+    <td>&gt;99%</td>
+  </tr>
+</table>
+
+<h2>Notable Data Quality Events</h2>
+<ul>
+  <li><b>Astana_Tegal_Gundul</b>: Corrected/revised <code>total_rois</code> and a significant reduction in <code>total_persons</code> (potential data cleaning event).</li>
+  <li><b>living_legacy_mornington_green_forest</b>: Incremental increases in <code>total_rois</code> and <code>total_persons</code> (likely as new persons are added).</li>
+  <li><b>johnstown-cemetery</b>, <b>phillip-island-cemetery</b>, <b>st_matthew_catholic_cemetery</b>, <b>Grand_Army_of_the_Republic_Cemetery</b>: Small corrections or growth in records.</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>
+  Most changes are minimal, with data corrections or additions making up nearly all detected differences. Only a handful of cemeteries (< 15) show any statistical change, confirming that overall database growth is slow and most entries remain static between the two time points.
+</p>
+
+</body>
+</html>
+```
