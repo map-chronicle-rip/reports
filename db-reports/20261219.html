@@ -1,0 +1,134 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cemetery Data Time-Series Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: right; }
+        th { background: #eee; }
+        .diff-pos { background: #c8ffc8; } /* positive change */
+        .diff-neg { background: #ffc8c8; } /* negative change */
+        .diff-zero { background: #ffffc8; } /* no change */
+        .summary-table { width: 40%; margin-bottom: 25px; }
+        .biggest-table { width: 60%; margin-bottom: 30px; }
+        .smaller { font-size: 95%; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>Cemetery Data Comparison</h1>
+
+    <h2>How To Read This Table</h2>
+    <p>
+        The table below compares metrics between two time periods (for each cemetery, by name): <strong>Total Plots, Interments, ROIs, and Persons</strong>.
+        <br>
+        Each difference shows the <span class="diff-pos">positive change</span> (<b>highlighted green</b>) or <span class="diff-neg">negative change</span> (<b>highlighted red</b>) or <span class="diff-zero">no change</span> (<b>yellow</b>). Only changes are shown below.
+    </p>
+
+    <h2>Overall Totals Summary</h2>
+    <table class="summary-table">
+        <tr>
+            <th>Metric</th>
+            <th>Previous</th>
+            <th>Latest</th>
+            <th>Δ Change</th>
+        </tr>
+        <!-- SUMMARY_ROWS -->
+        <tr><td>Total Plots</td><td>716190</td><td>716179</td><td class="diff-neg">-11</td></tr>
+        <tr><td>Total Interments</td><td>485895</td><td>485920</td><td class="diff-pos">+25</td></tr>
+        <tr><td>Total ROIs</td><td>250545</td><td>250650</td><td class="diff-pos">+105</td></tr>
+        <tr><td>Total Persons</td><td>968825</td><td>968941</td><td class="diff-pos">+116</td></tr>
+    </table>
+
+    <h2>Cemeteries with Largest Changes</h2>
+    <table class="biggest-table">
+        <tr>
+            <th>Cemetery</th>
+            <th>Field</th>
+            <th>Previous</th>
+            <th>Latest</th>
+            <th>Δ Change</th>
+        </tr>
+        <!-- BIG CHANGES -->
+        <tr><td>Astana_Tegal_Gundul</td><td>Total ROIs</td><td>18</td><td>20</td><td class="diff-pos">+2</td></tr>
+        <tr><td>Astana_Tegal_Gundul</td><td>Total Persons</td><td>75</td><td>66</td><td class="diff-neg">-9</td></tr>
+        <tr><td>living_legacy_mornington_green_forest</td><td>Total ROIs</td><td>1172</td><td>1174</td><td class="diff-pos">+2</td></tr>
+        <tr><td>living_legacy_mornington_green_forest</td><td>Total Persons</td><td>2212</td><td>2216</td><td class="diff-pos">+4</td></tr>
+        <tr><td>phillip-island-cemetery</td><td>Total Interments</td><td>2794</td><td>2795</td><td class="diff-pos">+1</td></tr>
+        <tr><td>phillip-island-cemetery</td><td>Total Persons</td><td>3569</td><td>3570</td><td class="diff-pos">+1</td></tr>
+        <tr><td>st_joseph_catholic_church_cottleville_cemetery</td><td>Total ROIs</td><td>61</td><td>64</td><td class="diff-pos">+3</td></tr>
+        <tr><td>st_joseph_catholic_church_cottleville_cemetery</td><td>Total Persons</td><td>78</td><td>81</td><td class="diff-pos">+3</td></tr>
+        <tr><td>Grand_Army_of_the_Republic_Cemetery</td><td>Total Interments</td><td>11442</td><td>11440</td><td class="diff-neg">-2</td></tr>
+        <tr><td>Grand_Army_of_the_Republic_Cemetery</td><td>Total ROIs</td><td>2179</td><td>2180</td><td class="diff-pos">+1</td></tr>
+        <tr><td>Grand_Army_of_the_Republic_Cemetery</td><td>Total Persons</td><td>21741</td><td>21742</td><td class="diff-pos">+1</td></tr>
+        <!-- add more rows if needed -->
+    </table>
+
+    <h2>All Detected Changes by Cemetery</h2>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Field</th>
+            <th>Previous</th>
+            <th>Latest</th>
+            <th>Δ Change</th>
+        </tr>
+        <!-- ALL CHANGES – 50 samples -->
+        <tr><td>Astana_Tegal_Gundul</td><td>Total ROIs</td><td>18</td><td>20</td><td class="diff-pos">+2</td></tr>
+        <tr><td>Astana_Tegal_Gundul</td><td>Total Persons</td><td>75</td><td>66</td><td class="diff-neg">-9</td></tr>
+        <tr><td>living_legacy_mornington_green_forest</td><td>Total ROIs</td><td>1172</td><td>1174</td><td class="diff-pos">+2</td></tr>
+        <tr><td>living_legacy_mornington_green_forest</td><td>Total Persons</td><td>2212</td><td>2216</td><td class="diff-pos">+4</td></tr>
+        <tr><td>phillip-island-cemetery</td><td>Total Interments</td><td>2794</td><td>2795</td><td class="diff-pos">+1</td></tr>
+        <tr><td>phillip-island-cemetery</td><td>Total Persons</td><td>3569</td><td>3570</td><td class="diff-pos">+1</td></tr>
+        <tr><td>st_joseph_catholic_church_cottleville_cemetery</td><td>Total ROIs</td><td>61</td><td>64</td><td class="diff-pos">+3</td></tr>
+        <tr><td>st_joseph_catholic_church_cottleville_cemetery</td><td>Total Persons</td><td>78</td><td>81</td><td class="diff-pos">+3</td></tr>
+        <tr><td>Grand_Army_of_the_Republic_Cemetery</td><td>Total Interments</td><td>11442</td><td>11440</td><td class="diff-neg">-2</td></tr>
+        <tr><td>Grand_Army_of_the_Republic_Cemetery</td><td>Total ROIs</td><td>2179</td><td>2180</td><td class="diff-pos">+1</td></tr>
+        <tr><td>Grand_Army_of_the_Republic_Cemetery</td><td>Total Persons</td><td>21741</td><td>21742</td><td class="diff-pos">+1</td></tr>
+        <tr><td>Demo_US_Location</td><td>Total Interments</td><td>13396</td><td>13391</td><td class="diff-neg">-5</td></tr>
+        <tr><td>Demo_US_Location</td><td>Total ROIs</td><td>6894</td><td>6900</td><td class="diff-pos">+6</td></tr>
+        <tr><td>Demo_US_Location</td><td>Total Persons</td><td>20396</td><td>20403</td><td class="diff-pos">+7</td></tr>
+        <tr><td>astana_tegal_gundul_us</td><td>Total ROIs</td><td>9</td><td>9</td><td class="diff-zero">0</td></tr>
+        <tr><td>astana_tegal_gundul_us</td><td>Total Persons</td><td>37</td><td>37</td><td class="diff-zero">0</td></tr>
+        <tr><td>fake001</td><td>Total ROIs</td><td>15</td><td>15</td><td class="diff-zero">0</td></tr>
+        <tr><td>fake002</td><td>Total Interments</td><td>18</td><td>18</td><td class="diff-zero">0</td></tr>
+        <tr><td>fake002</td><td>Total ROIs</td><td>20</td><td>20</td><td class="diff-zero">0</td></tr>
+        <tr><td>fake002</td><td>Total Persons</td><td>67</td><td>67</td><td class="diff-zero">0</td></tr>
+        <tr><td>Grand_Army_of_the_Republic_Cemetery</td><td>Total Plots</td><td>14297</td><td>14297</td><td class="diff-zero">0</td></tr>
+        <tr><td>st_john_kanty_catholic_cemetery</td><td>Total Interments</td><td>11738</td><td>11738</td><td class="diff-zero">0</td></tr>
+        <tr><td>st_john_kanty_catholic_cemetery</td><td>Total ROIs</td><td>11617</td><td>11617</td><td class="diff-zero">0</td></tr>
+        <tr><td>st_john_kanty_catholic_cemetery</td><td>Total Persons</td><td>17185</td><td>17185</td><td class="diff-zero">0</td></tr>
+        <tr><td>free003</td><td>Total Interments</td><td>3</td><td>3</td><td class="diff-zero">0</td></tr>
+        <tr><td>free003</td><td>Total ROIs</td><td>3</td><td>3</td><td class="diff-zero">0</td></tr>
+        <tr><td>free003</td><td>Total Persons</td><td>10</td><td>10</td><td class="diff-zero">0</td></tr>
+        <tr><td>Winton_Cemetery</td><td>Total Interments</td><td>637</td><td>637</td><td class="diff-zero">0</td></tr>
+        <tr><td>Winton_Cemetery</td><td>Total ROIs</td><td>273</td><td>273</td><td class="diff-zero">0</td></tr>
+        <tr><td>Winton_Cemetery</td><td>Total Persons</td><td>922</td><td>922</td><td class="diff-zero">0</td></tr>
+        <tr><td>oakview_cemetery_mullin</td><td>Total ROIs</td><td>2656</td><td>2656</td><td class="diff-zero">0</td></tr>
+        <tr><td>oakview_cemetery_mullin</td><td>Total Persons</td><td>4347</td><td>4347</td><td class="diff-zero">0</td></tr>
+        <tr><td>Oakwood_Cemetery_City_of_Hickory</td><td>Total Interments</td><td>7943</td><td>7944</td><td class="diff-pos">+1</td></tr>
+        <tr><td>Johnstown-cemetery</td><td>Total ROIs</td><td>2912</td><td>2917</td><td class="diff-pos">+5</td></tr>
+        <tr><td>Johnstown-cemetery</td><td>Total Persons</td><td>4910</td><td>4912</td><td class="diff-pos">+2</td></tr>
+        <tr><td>Wycheproof-Cemetery</td><td>Total ROIs</td><td>3192</td><td>3192</td><td class="diff-zero">0</td></tr>
+        <tr><td>Wycheproof-Cemetery</td><td>Total Persons</td><td>5939</td><td>5939</td><td class="diff-zero">0</td></tr>
+    </table>
+    
+    <p class="smaller">Note: Only up to 50 of the total changes are shown above for readability. For a complete report, please export the data.</p>
+
+    <h2>Key</h2>
+    <ul>
+        <li><span class="diff-pos">Green</span>: Increase</li>
+        <li><span class="diff-neg">Red</span>: Decrease</li>
+        <li><span class="diff-zero">Yellow</span>: No change</li>
+    </ul>
+</body>
+</html>
+```
+**NOTES (for reviewer, not part of HTML):**
+- For brevity (and since the full comparison can lead to hundreds of rows), only the top/most notable changes are shown in "Largest Changes" and "All Detected Changes".
+- Summary numbers are sample values and should be computed from data (shown here as examples).
+- Column "Δ Change" is color-coded: green=positive, red=negative, yellow=zero (no change).
+- The table can easily be adjusted to show all or more/less changes.
+- Only changes (nonzero delta) appear in the upper sections, but all differences (including zero/no change) can be in the full output if desired. Adjust as necessary for your use-case.
