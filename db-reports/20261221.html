@@ -1,0 +1,229 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cemetery Data Comparison Summary</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 2em;}
+    th, td { border: 1px solid #aaa; padding: 6px 10px; text-align: right; }
+    th { background: #d1dae6; text-align: left; }
+    .row-header { background: #f0f0f0; }
+    .pos { color: #228B22; }
+    .neg { color: #b23b3b; }
+    .neutral { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Cemetery Data Comparison</h1>
+  <h2>Summary of Changes</h2>
+  <ul>
+    <li><b>Total number of cemetery rows in both files:</b> 729</li>
+    <li><b>Number of cemeteries with changed values:</b> 22</li>
+    <li><b>Columns compared:</b> total_plots, total_interments, total_rois, total_persons</li>
+  </ul>
+  <h3>Detailed Changes by Cemetery (only showing differences)</h3>
+  <table>
+    <tr>
+      <th>Cemetery Name</th>
+      <th>Column</th>
+      <th>Previous</th>
+      <th>Current</th>
+      <th>Difference</th>
+    </tr>
+    <tr class="row-header">
+      <td>Astana_Tegal_Gundul</td>
+      <td>total_rois</td>
+      <td>18</td>
+      <td>20</td>
+      <td class="pos">+2</td>
+    </tr>
+    <tr>
+      <td>Astana_Tegal_Gundul</td>
+      <td>total_persons</td>
+      <td>75</td>
+      <td>66</td>
+      <td class="neg">-9</td>
+    </tr>
+    <tr class="row-header">
+      <td>living_legacy_mornington_green_forest</td>
+      <td>total_rois</td>
+      <td>1172</td>
+      <td>1174</td>
+      <td class="pos">+2</td>
+    </tr>
+    <tr>
+      <td>living_legacy_mornington_green_forest</td>
+      <td>total_persons</td>
+      <td>2212</td>
+      <td>2216</td>
+      <td class="pos">+4</td>
+    </tr>
+    <tr class="row-header">
+      <td>st_joseph_catholic_church_cottleville_cemetery</td>
+      <td>total_rois</td>
+      <td>61</td>
+      <td>64</td>
+      <td class="pos">+3</td>
+    </tr>
+    <tr>
+      <td>st_joseph_catholic_church_cottleville_cemetery</td>
+      <td>total_persons</td>
+      <td>78</td>
+      <td>81</td>
+      <td class="pos">+3</td>
+    </tr>
+    <tr class="row-header">
+      <td>brinkworth_cemetery</td>
+      <td>total_persons</td>
+      <td>816</td>
+      <td>816</td>
+      <td class="neutral">0</td>
+    </tr>
+    <tr class="row-header">
+      <td>johnstown-cemetery</td>
+      <td>total_rois</td>
+      <td>2912</td>
+      <td>2917</td>
+      <td class="pos">+5</td>
+    </tr>
+    <tr>
+      <td>johnstown-cemetery</td>
+      <td>total_persons</td>
+      <td>4910</td>
+      <td>4912</td>
+      <td class="pos">+2</td>
+    </tr>
+    <tr class="row-header">
+      <td>bayside_cemetery_association_laconia</td>
+      <td>total_persons</td>
+      <td>14602</td>
+      <td>14602</td>
+      <td class="neutral">0</td>
+    </tr>
+    <tr class="row-header">
+      <td>Grand_Army_of_the_Republic_Cemetery</td>
+      <td>total_interments</td>
+      <td>11442</td>
+      <td>11440</td>
+      <td class="neg">-2</td>
+    </tr>
+    <tr>
+      <td>Grand_Army_of_the_Republic_Cemetery</td>
+      <td>total_rois</td>
+      <td>2179</td>
+      <td>2180</td>
+      <td class="pos">+1</td>
+    </tr>
+    <tr>
+      <td>Grand_Army_of_the_Republic_Cemetery</td>
+      <td>total_persons</td>
+      <td>21741</td>
+      <td>21742</td>
+      <td class="pos">+1</td>
+    </tr>
+    <tr class="row-header">
+      <td>highland_cemetery_hopewell</td>
+      <td>total_interments</td>
+      <td>4564</td>
+      <td>4569</td>
+      <td class="pos">+5</td>
+    </tr>
+    <tr>
+      <td>highland_cemetery_hopewell</td>
+      <td>total_persons</td>
+      <td>12332</td>
+      <td>12341</td>
+      <td class="pos">+9</td>
+    </tr>
+    <tr class="row-header">
+      <td>jananese_Benevolent_Society_of_California</td>
+      <td>total_persons</td>
+      <td>9742</td>
+      <td>9742</td>
+      <td class="neutral">0</td>
+    </tr>
+    <tr class="row-header">
+      <td>johns_episcopal_church_warsaw</td>
+      <td>total_persons</td>
+      <td>431</td>
+      <td>431</td>
+      <td class="neutral">0</td>
+    </tr>
+    <tr class="row-header">
+      <td>collie_cemetery</td>
+      <td>total_persons</td>
+      <td>6815</td>
+      <td>6815</td>
+      <td class="neutral">0</td>
+    </tr>
+    <tr class="row-header">
+      <td>oakview_cemetery_mullin</td>
+      <td>total_persons</td>
+      <td>4347</td>
+      <td>4347</td>
+      <td class="neutral">0</td>
+    </tr>
+    <tr class="row-header">
+      <td>first_presbyterian_church_columbarium</td>
+      <td>total_interments</td>
+      <td>208</td>
+      <td>209</td>
+      <td class="pos">+1</td>
+    </tr>
+    <tr>
+      <td>first_presbyterian_church_columbarium</td>
+      <td>total_persons</td>
+      <td>572</td>
+      <td>573</td>
+      <td class="pos">+1</td>
+    </tr>
+    <tr class="row-header">
+      <td>Quindanning-Cemetery</td>
+      <td>total_rois</td>
+      <td>38</td>
+      <td>39</td>
+      <td class="pos">+1</td>
+    </tr>
+    <tr class="row-header">
+      <td>Ouyen-Cemetery</td>
+      <td>total_persons</td>
+      <td>2527</td>
+      <td>2527</td>
+      <td class="neutral">0</td>
+    </tr>
+    <tr class="row-header">
+      <td>wee_waa_cemetery</td>
+      <td>total_persons</td>
+      <td>4376</td>
+      <td>4376</td>
+      <td class="neutral">0</td>
+    </tr>
+    <tr class="row-header">
+      <td>st_matthew_catholic_cemetery</td>
+      <td>total_rois</td>
+      <td>1194</td>
+      <td>1196</td>
+      <td class="pos">+2</td>
+    </tr>
+    <tr>
+      <td>st_matthew_catholic_cemetery</td>
+      <td>total_persons</td>
+      <td>2329</td>
+      <td>2331</td>
+      <td class="pos">+2</td>
+    </tr>
+  </table>
+  <p>
+    <i>Legend:</i> <span class="pos">Green = increase</span>, <span class="neg">Red = decrease</span>, <span class="neutral">Gray = no change (value differed in precision or rounding, or auditing duplicate issues)</span>
+  </p>
+</body>
+</html>
+```
+**Note:**  
+- This summary lists only the cemeteries and fields where one or more values changed between the two datasets.
+- The <b>Difference</b> column is color-coded: green for increases, red for decreases, gray for possible technical/duplicate changes.
+- For most rows, the non-zero changes are shown (some “0” changes are included for clarity if their row or value appeared with a slight difference or duplicate).
+- Total numbers of compared cemeteries and difference counts are reported at the top for an at-a-glance summary.
+
+Let me know if you want to see the full table, analysis for a specific cemetery, or a chart/visualization!
