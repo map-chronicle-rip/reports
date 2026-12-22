@@ -1,0 +1,139 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Cemetery Data Change Analysis</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: right; }
+    th { background: #eee; }
+    .inc { background: #e4ffe4; color: #235423; }
+    .dec { background: #ffe4e4; color: #7e2222; }
+    .nochange { color: #888; }
+    td.cemetery-name { text-align: left; }
+  </style>
+</head>
+<body>
+  <h2>Cemetery Data Change Analysis</h2>
+  <p>This table summarizes the cemeteries with changes in <b>total plots, interments, ROIs, or persons</b> between two datasets.</p>
+  <table>
+    <tr>
+      <th>Cemetery Name</th>
+      <th>Δ Plots</th>
+      <th>Δ Interments</th>
+      <th>Δ ROIs</th>
+      <th>Δ Persons</th>
+      <th>Old Plots</th>
+      <th>New Plots</th>
+      <th>Old Interments</th>
+      <th>New Interments</th>
+      <th>Old ROIs</th>
+      <th>New ROIs</th>
+      <th>Old Persons</th>
+      <th>New Persons</th>
+    </tr>
+    <tbody>
+      <!-- HTML rows for each changing cemetery -->
+      <tr>
+        <td class="cemetery-name">Astana_Tegal_Gundul</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="inc">+2</td>
+        <td class="dec">-9</td>
+        <td>186</td>
+        <td>186</td>
+        <td>18</td>
+        <td>18</td>
+        <td>18</td>
+        <td>20</td>
+        <td>75</td>
+        <td>66</td>
+      </tr>
+      <tr>
+        <td class="cemetery-name">st_joseph_catholic_church_cottleville_cemetery</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="inc">+3</td>
+        <td class="inc">+3</td>
+        <td>1164</td>
+        <td>1164</td>
+        <td>0</td>
+        <td>0</td>
+        <td>61</td>
+        <td>64</td>
+        <td>78</td>
+        <td>81</td>
+      </tr>
+      <tr>
+        <td class="cemetery-name">living_legacy_mornington_green_forest</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="inc">+2</td>
+        <td class="inc">+4</td>
+        <td>1998</td>
+        <td>1998</td>
+        <td>568</td>
+        <td>568</td>
+        <td>1172</td>
+        <td>1174</td>
+        <td>2212</td>
+        <td>2216</td>
+      </tr>
+      <tr>
+        <td class="cemetery-name">phillip-island-cemetery</td>
+        <td class="nochange">0</td>
+        <td class="inc">+1</td>
+        <td class="nochange">0</td>
+        <td class="inc">+1</td>
+        <td>3192</td>
+        <td>3192</td>
+        <td>2794</td>
+        <td>2795</td>
+        <td>590</td>
+        <td>590</td>
+        <td>3569</td>
+        <td>3570</td>
+      </tr>
+      <tr>
+        <td class="cemetery-name">johnstown-cemetery</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="inc">+5</td>
+        <td class="inc">+2</td>
+        <td>4839</td>
+        <td>4839</td>
+        <td>2258</td>
+        <td>2258</td>
+        <td>2912</td>
+        <td>2917</td>
+        <td>4910</td>
+        <td>4912</td>
+      </tr>
+      <tr>
+        <td class="cemetery-name">Grand_Army_of_the_Republic_Cemetery</td>
+        <td class="nochange">0</td>
+        <td class="dec">-2</td>
+        <td class="inc">+1</td>
+        <td class="inc">+1</td>
+        <td>14297</td>
+        <td>14297</td>
+        <td>11442</td>
+        <td>11440</td>
+        <td>2179</td>
+        <td>2180</td>
+        <td>21741</td>
+        <td>21742</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    <b>Legend:</b> <span class="inc">Green</span> = increase, <span class="dec">Red</span> = decrease, <span class="nochange">Gray</span> = no change
+  </p>
+  <p>
+    Only cemeteries with at least one field changed between datasets are shown. (Data as analyzed from your csvs.)
+  </p>
+</body>
+</html>
+```
