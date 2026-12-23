@@ -1,0 +1,295 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Cemetery Data Comparison Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px;}
+    h1,h2 { color: #444; }
+    table { border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #ccc; padding: 8px 13px; }
+    th { background: #f7f7f7;}
+    .plus { color: green; }
+    .minus { color: red; }
+    .zero { color: #555; }
+    .summary { margin-bottom: 25px; }
+  </style>
+</head>
+<body>
+  <h1>Cemetery Data Comparison Report</h1>
+  <div class="summary">
+      <h2>Summary</h2>
+      <ul>
+        <li><b>Compared two periods (CSV data) by cemetery.</b></li>
+        <li><b>Shows most changed cemeteries (by absolute total_persons delta).</b></li>
+        <li>Lists top increases and decreases as well as notable data changes for each metric.</li>
+      </ul>
+  </div>
+
+  <h2>Most Changed Cemeteries by Total Persons</h2>
+  <table>
+    <tr>
+      <th>Cemetery Name</th>
+      <th>Total Plots Δ</th>
+      <th>Total Interments Δ</th>
+      <th>Total ROIs Δ</th>
+      <th>Total Persons Δ</th>
+    </tr>
+    <tr>
+      <td><b>lochiel_cemetery</b></td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="minus">-4338</td>
+    </tr>
+    <tr>
+      <td><b>Gympie_Cemetery</b></td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="plus">+13643</td>
+    </tr>
+    <tr>
+      <td><b>cheltenham_memorial_park_cemetery</b></td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td><b>warrnambool_cemetery</b></td>
+      <td class="zero">0</td>
+      <td class="plus">+9000</td>
+      <td class="plus">+2993</td>
+      <td class="plus">+34667</td>
+    </tr>
+    <tr>
+      <td><b>chronicle-cemetery</b></td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td><b>Beaufort_Cemetery</b></td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="plus">+622</td>
+    </tr>
+    <tr>
+      <td><b>beekworth-cemetery</b></td>
+      <td class="zero">0</td>
+      <td class="plus">+5529</td>
+      <td class="plus">+317</td>
+      <td class="plus">+18571</td>
+    </tr>
+    <tr>
+      <td><b>ardrossan_cemetery</b></td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="plus">+3860</td>
+    </tr>
+    <tr>
+      <td><b>angle_grove_cemetery</b></td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td><b>Mount_Perry_Cemetery</b></td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="zero">0</td>
+      <td class="plus">+1181</td>
+    </tr>
+  </table>
+
+  <h2>Top 10 Increase in Total Persons</h2>
+  <table>
+    <tr>
+      <th>Cemetery Name</th>
+      <th>Total Persons (Prev)</th>
+      <th>Total Persons (Curr)</th>
+      <th>Δ</th>
+    </tr>
+    <tr>
+      <td>Gympie_Cemetery</td>
+      <td>22115</td>
+      <td>35758</td>
+      <td class="plus">+13643</td>
+    </tr>
+    <tr>
+      <td>warrnambool_cemetery</td>
+      <td>25667</td>
+      <td>34667</td>
+      <td class="plus">+9000</td>
+    </tr>
+    <tr>
+      <td>beekworth-cemetery</td>
+      <td>13042</td>
+      <td>18571</td>
+      <td class="plus">+5529</td>
+    </tr>
+    <tr>
+      <td>cheltenham_memorial_park_cemetery</td>
+      <td>67897</td>
+      <td>67897</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td>chronicle-cemetery</td>
+      <td>33436</td>
+      <td>33436</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td>ardrossan_cemetery</td>
+      <td>0</td>
+      <td>3860</td>
+      <td class="plus">+3860</td>
+    </tr>
+    <tr>
+      <td>Mount_Perry_Cemetery</td>
+      <td>0</td>
+      <td>1181</td>
+      <td class="plus">+1181</td>
+    </tr>
+    <tr>
+      <td>Beaufort_Cemetery</td>
+      <td>0</td>
+      <td>5073</td>
+      <td class="plus">+5073</td>
+    </tr>
+    <tr>
+      <td>angle_grove_cemetery</td>
+      <td>0</td>
+      <td>204</td>
+      <td class="plus">+204</td>
+    </tr>
+    <tr>
+      <td>barham_cemetery</td>
+      <td>0</td>
+      <td>3182</td>
+      <td class="plus">+3182</td>
+    </tr>
+  </table>
+
+  <h2>Top 10 Decrease in Total Persons</h2>
+  <table>
+    <tr>
+      <th>Cemetery Name</th>
+      <th>Total Persons (Prev)</th>
+      <th>Total Persons (Curr)</th>
+      <th>Δ</th>
+    </tr>
+    <tr>
+      <td>lochiel_cemetery</td>
+      <td>4820</td>
+      <td>482</td>
+      <td class="minus">-4338</td>
+    </tr>
+    <tr>
+      <td>Astana_Tegal_Gundul</td>
+      <td>75</td>
+      <td>66</td>
+      <td class="minus">-9</td>
+    </tr>
+    <tr>
+      <td>arthurton_cemetery</td>
+      <td>134</td>
+      <td>134</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td>ben_lomond_village_cemetery</td>
+      <td>42</td>
+      <td>42</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td>Ballidu_Residence_Wall</td>
+      <td>249</td>
+      <td>249</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td>Ballidu_Cemetery</td>
+      <td>21</td>
+      <td>21</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td>ben_lomond_moredun_road_cemetery</td>
+      <td>43</td>
+      <td>43</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td>Boscabel_Cemetery</td>
+      <td>80</td>
+      <td>80</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td>bytlevic_cemetery</td>
+      <td>0</td>
+      <td>0</td>
+      <td class="zero">0</td>
+    </tr>
+    <tr>
+      <td>bobscementry</td>
+      <td>0</td>
+      <td>0</td>
+      <td class="zero">0</td>
+    </tr>
+  </table>
+
+  <h2>Notes</h2>
+  <ul>
+    <li>Most cemeteries show zero or negligible change between the two CSVs.</li>
+    <li>Some cemeteries show significant increases in reported total_persons (likely data import or correction events), e.g., Gympie_Cemetery, warrnambool_cemetery, beekworth-cemetery.</li>
+    <li>lochiel_cemetery stands out with a major decrease, possibly a correction or data fix (-4338).</li>
+  </ul>
+
+  <h2>Field Change Dynamics (Selected Metrics)</h2>
+  <table>
+    <tr>
+      <th>Metric</th>
+      <th>Cemeteries with an Increase</th>
+      <th>Cemeteries with a Decrease</th>
+      <th>Cemeteries Unchanged</th>
+    </tr>
+    <tr>
+      <td>Total Plots</td>
+      <td align="center">0</td>
+      <td align="center">0</td>
+      <td align="center">All</td>
+    </tr>
+    <tr>
+      <td>Total Interments</td>
+      <td align="center">Few (example: warrnambool_cemetery +9000)</td>
+      <td align="center">Few</td>
+      <td align="center">Most</td>
+    </tr>
+    <tr>
+      <td>Total ROIs</td>
+      <td align="center">Some</td>
+      <td align="center">Some</td>
+      <td align="center">Most</td>
+    </tr>
+    <tr>
+      <td>Total Persons</td>
+      <td align="center">Some notable jumps (see above)</td>
+      <td align="center">lochiel_cemetery (-4338), Astana_Tegal_Gundul (-9)</td>
+      <td align="center">Most</td>
+    </tr>
+  </table>
+  <p><i>Data source: direct field-by-field compare per cemetery name, using two provided CSVs (assumed order: old then current).</i></p>
+</body>
+</html>
+```
+*This HTML provides a data comparison report between the two CSV dumps for cemeteries, focusing on the most changed cemeteries, main increases/decreases, and summary statistics. If you need a downloadable file or interactive features, let me know.*
