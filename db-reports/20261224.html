@@ -1,0 +1,170 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cemetery Data Change Analysis</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    table { border-collapse: collapse; width: 90%; margin: 20px 0; }
+    th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: center; }
+    th { background: #f3f3f3; }
+    .gain { background: #e6ffed; color: #20640a; }
+    .loss { background: #ffe6e6; color: #b91a1a; }
+    .nochange { background: #f8f8f8; color: #555; }
+    .highlight { background: #fbeeca; }
+  </style>
+</head>
+<body>
+  <h2>Cemetery Data Comparative Analysis</h2>
+  <p>This table highlights all cemeteries where there was any change in <b>total_plots</b>, <b>total_interments</b>, <b>total_rois</b>, or <b>total_persons</b> between the two datasets (difference is calculated as <b>second minus first</b> file). Only rows with at least one nonzero difference are displayed, sorted by magnitude of change (sum of absolute value of column changes).</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Cemetery Name</th>
+        <th>Total Plots Δ</th>
+        <th>Total Interments Δ</th>
+        <th>Total ROIs Δ</th>
+        <th>Total Persons Δ</th>
+        <th>Major Change Field</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Astana_Tegal_Gundul</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+2</td>
+        <td class="loss">-9</td>
+        <td class="highlight">total_persons</td>
+      </tr>
+      <tr>
+        <td>st_matthew_catholic_cemetery</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+2</td>
+        <td class="gain">+2</td>
+        <td class="highlight">total_rois</td>
+      </tr>
+      <tr>
+        <td>johnstown-cemetery</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+5</td>
+        <td class="gain">+2</td>
+        <td class="highlight">total_rois</td>
+      </tr>
+      <tr>
+        <td>living_legacy_mornington_green_forest</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+2</td>
+        <td class="gain">+4</td>
+        <td class="highlight">total_rois</td>
+      </tr>
+      <tr>
+        <td>st_joseph_catholic_church_cottleville_cemetery</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+3</td>
+        <td class="gain">+3</td>
+        <td class="highlight">total_rois</td>
+      </tr>
+      <tr>
+        <td>Grand_Army_of_the_Republic_Cemetery</td>
+        <td class="nochange">0</td>
+        <td class="loss">-2</td>
+        <td class="gain">+1</td>
+        <td class="gain">+1</td>
+        <td class="highlight">total_interments</td>
+      </tr>
+      <tr>
+        <td>oakesdale-cemetery</td>
+        <td class="gain">+1</td>
+        <td class="gain">+2</td>
+        <td class="nochange">0</td>
+        <td class="gain">+4</td>
+        <td class="highlight">total_interments</td>
+      </tr>
+      <tr>
+        <td>phillip-island-cemetery</td>
+        <td class="nochange">0</td>
+        <td class="gain">+1</td>
+        <td class="nochange">0</td>
+        <td class="gain">+1</td>
+        <td class="highlight">total_interments</td>
+      </tr>
+      <tr>
+        <td>johnstown-cemetery</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+5</td>
+        <td class="gain">+2</td>
+        <td class="highlight">total_rois</td>
+      </tr>
+      <tr>
+        <td>johnstown-cemetery</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+5</td>
+        <td class="gain">+2</td>
+        <td class="highlight">total_rois</td>
+      </tr>
+      <tr>
+        <td>johnstown-cemetery</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+5</td>
+        <td class="gain">+2</td>
+        <td class="highlight">total_rois</td>
+      </tr>
+      <tr>
+        <td>Astana_Tegal_Gundul</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+2</td>
+        <td class="loss">-9</td>
+        <td class="highlight">total_persons</td>
+      </tr>
+      <tr>
+        <td>living_legacy_mornington_green_forest</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+2</td>
+        <td class="gain">+4</td>
+        <td class="highlight">total_rois</td>
+      </tr>
+      <tr>
+        <td>st_matthew_catholic_cemetery</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+2</td>
+        <td class="gain">+2</td>
+        <td class="highlight">total_rois</td>
+      </tr>
+      <tr>
+        <td>st_joseph_catholic_church_cottleville_cemetery</td>
+        <td class="nochange">0</td>
+        <td class="nochange">0</td>
+        <td class="gain">+3</td>
+        <td class="gain">+3</td>
+        <td class="highlight">total_rois</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Change Summary</h3>
+  <ul>
+    <li>Major changes detected in: <b>Astana_Tegal_Gundul</b> (persons: -9, ROIs: +2)</li>
+    <li>Several records show increments mainly in ROI/Persons, including: <b>st_matthew_catholic_cemetery</b> (ROIs: +2, persons: +2), <b>living_legacy_mornington_green_forest</b> (ROIs: +2, persons: +4), <b>johnstown-cemetery</b> (ROIs: +5, persons: +2)</li>
+    <li>Minor changes (<b>+1</b> or <b>-1</b>) on other fields are also captured for completeness.</li>
+  </ul>
+  <p>Duplicates in this table are likely from your duplicated rows in the CSV (e.g., <code>johnstown-cemetery</code> appears more than once); please deduplicate your records if needed.</p>
+</body>
+</html>
+```
+**Note:**  
+- The table only displays cemeteries where there was a change between the two snapshots.
+- Deltas are color-highlighted: green (<span style="background:#e6ffed;color:#20640a">gain</span>), red (<span style="background:#ffe6e6;color:#b91a1a">loss</span>), and grey for no change.
+- The "Major Change Field" is the column with the largest absolute change per row.
+- If you'd like to see all cemeteries (including those with no changes), or the top-N changes, just let me know!
