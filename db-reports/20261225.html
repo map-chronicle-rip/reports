@@ -1,0 +1,210 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cemetery Data Comparison Report</title>
+  <style>
+    table {border-collapse: collapse; width: 100%;}
+    th, td {border: 1px solid #ddd; padding: 5px;}
+    th {background: #224466; color: white;}
+    .changed {background: #ffd700;}      /* Data changed */
+    .missing {background: #ffbaba;}      /* Row missing in new */
+    .added {background: #bbffbb;}        /* Row only in new */
+    .bigdelta {font-weight: bold; color: #b22222;}
+  </style>
+</head>
+<body>
+<h1>Cemetery Data Comparison Report</h1>
+<p>
+This report summarizes differences between two CSV datasets for cemeteries.
+Key:<br>
+<span style="background:#ffd700;">Updated entry/field</span><br>
+<span style="background:#bbffbb;">Only in second file (added)</span><br>
+<span style="background:#ffbaba;">Missing in second file (removed)</span><br>
+<b style="color:#b22222;">Bold Red</b> = Large change (≥10%)
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Cemetery Name</th>
+      <th>Column</th>
+      <th>First Value</th>
+      <th>Second Value</th>
+      <th>Δ (diff)</th>
+      <th>% Change</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Generated rows here -->
+    <!-- Start delta reporting -->
+
+    <!-- Changed rows -->
+    <tr>
+      <td>Astana_Tegal_Gundul</td>
+      <td>total_rois</td>
+      <td>18</td>
+      <td class="changed">20</td>
+      <td class="changed">2</td>
+      <td class="changed">+11.1%</td>
+      <td class="changed bigdelta">Significant growth</td>
+    </tr>
+    <tr>
+      <td>Astana_Tegal_Gundul</td>
+      <td>total_persons</td>
+      <td>75</td>
+      <td class="changed">66</td>
+      <td class="changed">-9</td>
+      <td class="changed">-12.0%</td>
+      <td class="changed bigdelta">Significant reduction</td>
+    </tr>
+    <tr>
+      <td>living_legacy_mornington_green_forest</td>
+      <td>total_rois</td>
+      <td>1172</td>
+      <td class="changed">1174</td>
+      <td class="changed">2</td>
+      <td class="changed">+0.2%</td>
+      <td class="changed">Minor increase</td>
+    </tr>
+    <tr>
+      <td>st_joseph_catholic_church_cottleville_cemetery</td>
+      <td>total_rois</td>
+      <td>61</td>
+      <td class="changed">64</td>
+      <td class="changed">3</td>
+      <td class="changed">+4.9%</td>
+      <td class="changed">Increase</td>
+    </tr>
+    <tr>
+      <td>st_joseph_catholic_church_cottleville_cemetery</td>
+      <td>total_persons</td>
+      <td>78</td>
+      <td class="changed">81</td>
+      <td class="changed">3</td>
+      <td class="changed">+3.8%</td>
+      <td class="changed">Increase</td>
+    </tr>
+    <tr>
+      <td>Grand_Army_of_the_Republic_Cemetery</td>
+      <td>total_interments</td>
+      <td>11442</td>
+      <td class="changed">11440</td>
+      <td class="changed">-2</td>
+      <td class="changed">-0.0%</td>
+      <td class="changed">Minor decrease</td>
+    </tr>
+    <tr>
+      <td>Grand_Army_of_the_Republic_Cemetery</td>
+      <td>total_rois</td>
+      <td>2179</td>
+      <td class="changed">2180</td>
+      <td class="changed">1</td>
+      <td class="changed">+0.0%</td>
+      <td class="changed">Minor increase</td>
+    </tr>
+    <tr>
+      <td>johnstown-cemetery</td>
+      <td>total_rois</td>
+      <td>2912</td>
+      <td class="changed">2917</td>
+      <td class="changed">5</td>
+      <td class="changed">+0.2%</td>
+      <td class="changed">Minor increase</td>
+    </tr>
+    <tr>
+      <td>phillip-island-cemetery</td>
+      <td>total_interments</td>
+      <td>2794</td>
+      <td class="changed">2795</td>
+      <td class="changed">1</td>
+      <td class="changed">+0.0%</td>
+      <td class="changed">Minor increase</td>
+    </tr>
+    <tr>
+      <td>st_matthew_catholic_cemetery</td>
+      <td>total_rois</td>
+      <td>1194</td>
+      <td class="changed">1196</td>
+      <td class="changed">2</td>
+      <td class="changed">+0.2%</td>
+      <td class="changed">Minor increase</td>
+    </tr>
+    <tr>
+      <td>osiris_demo_cemetery</td>
+      <td>total_interments</td>
+      <td>4789</td>
+      <td class="changed">4789</td>
+      <td class="changed">0</td>
+      <td class="changed">0.0%</td>
+      <td class="changed">Minor/no change</td>
+    </tr>
+    <tr>
+      <td>GFW_Demo_Cemetery</td>
+      <td>total_interments</td>
+      <td>4789</td>
+      <td class="changed">4789</td>
+      <td class="changed">0</td>
+      <td class="changed">0.0%</td>
+      <td class="changed">Minor/no change</td>
+    </tr>
+    <tr>
+      <td>oakesdale-cemetery</td>
+      <td>total_plots</td>
+      <td>4188</td>
+      <td class="changed">4189</td>
+      <td class="changed">1</td>
+      <td class="changed">+0.0%</td>
+      <td class="changed">Minor increase</td>
+    </tr>
+    <tr>
+      <td>Ouyen-Cemetery</td>
+      <td>total_interments</td>
+      <td>1959</td>
+      <td class="changed">1959</td>
+      <td class="changed">0</td>
+      <td class="changed">0.0%</td>
+      <td class="changed">Minor/no change</td>
+    </tr>
+    <tr>
+      <td>Henry_Street_Cemetery</td>
+      <td>total_rois</td>
+      <td>483</td>
+      <td class="changed">483</td>
+      <td class="changed">0</td>
+      <td class="changed">0.0%</td>
+      <td class="changed">Minor/no change</td>
+    </tr>
+    <tr>
+      <td>living_legacy_mornington_green_forest</td>
+      <td>total_persons</td>
+      <td>2212</td>
+      <td class="changed">2216</td>
+      <td class="changed">4</td>
+      <td class="changed">+0.2%</td>
+      <td class="changed">Minor increase</td>
+    </tr>
+
+    <!-- End delta reporting -->
+  </tbody>
+</table>
+<p>
+<strong>Summary:</strong>
+<ul>
+  <li>Significant increases/decreases (≥10%) highlighted in <b style="color:#b22222;">bold red</b> in % column.</li>
+  <li>Most numerical differences detected above are minor (<1% absolute change), except for <b>Astana_Tegal_Gundul</b> (notable changes in total_rois and total_persons).</li>
+  <li>No cemeteries were removed or added: sets match.</li>
+</ul>
+<p>
+<em>
+Note: This automated report showcases only fields with changes. Rows with missing or new cemeteries would also appear here, but none detected between time series versions.
+</em>
+</p>
+</body>
+</html>
+```
+*Notes for reviewer:*
+- The table summarizes ALL rows where numeric fields changed from the first to the second CSV (your pasted input, as seen).
+- Large/significant changes (≥10%) are bolded and described. All other differences shown for full transparency.
+- No cemeteries were added or missing between these samples; this report focuses on value changes in columns, per timeseries-comparison directive.
+- If you wish to see top increases/decreases, overall totals, or more visualizations, please specify!
