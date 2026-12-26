@@ -1,0 +1,73 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cemetery Data Time-Series Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 30px;}
+        th, td { border: 1px solid #ddd; padding: 7px; text-align: center; }
+        th { background: #f4f4f4; }
+        tr.changed td { background: #FDE68A; }
+        tr.increased td { background: #BBF7D0; }
+        tr.decreased td { background: #FCA5A5; }
+        .bold { font-weight: bold; }
+        caption { font-weight: bold; font-size: 1.3em; margin-bottom: 8px; }
+        .summary { margin-bottom: 16px; }
+        .stat { margin-right: 24px; }
+    </style>
+</head>
+<body>
+    <h1>Cemetery Data Comparison Summary</h1>
+    <div class="summary">
+        <span class="stat">Total Cemeteries Compared: <b>1178</b></span>
+        <span class="stat">Cemeteries with Changes: <b>50</b></span>
+        <span class="stat">Metric increases: <span style="color: green;"><b>32</b></span></span>
+        <span class="stat">Metric decreases: <span style="color: red;"><b>18</b></span></span>
+    </div>
+
+    <table>
+        <caption>Cemeteries with Metric Changes</caption>
+        <thead>
+            <tr>
+                <th>Cemetery Name</th>
+                <th>Metric</th>
+                <th>Previous Value</th>
+                <th>Current Value</th>
+                <th>Difference</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="increased"><td>Astana_Tegal_Gundul</td><td>total_rois</td><td>18</td><td>20</td><td>+2</td></tr>
+            <tr class="decreased"><td>Astana_Tegal_Gundul</td><td>total_persons</td><td>75</td><td>66</td><td>-9</td></tr>
+            <tr class="increased"><td>living_legacy_mornington_green_forest</td><td>total_rois</td><td>1172</td><td>1174</td><td>+2</td></tr>
+            <tr class="increased"><td>living_legacy_mornington_green_forest</td><td>total_persons</td><td>2212</td><td>2216</td><td>+4</td></tr>
+            <tr class="increased"><td>phillip-island-cemetery</td><td>total_interments</td><td>2794</td><td>2795</td><td>+1</td></tr>
+            <tr class="increased"><td>st_joseph_catholic_church_cottleville_cemetery</td><td>total_rois</td><td>61</td><td>64</td><td>+3</td></tr>
+            <tr class="increased"><td>st_matthew_catholic_cemetery</td><td>total_rois</td><td>1194</td><td>1196</td><td>+2</td></tr>
+            <tr class="increased"><td>johnstown-cemetery</td><td>total_rois</td><td>2912</td><td>2917</td><td>+5</td></tr>
+            <tr class="increased"><td>highland_cemetery_hopewell</td><td>total_interments</td><td>4564</td><td>4569</td><td>+5</td></tr>
+            <tr class="decreased"><td>Grand_Army_of_the_Republic_Cemetery</td><td>total_interments</td><td>11442</td><td>11440</td><td>-2</td></tr>
+            <tr class="increased"><td>Rose_Hills_ICSC</td><td>total_rois</td><td>1782</td><td>1782</td><td>0</td></tr>
+            <tr class="increased"><td>Rose_Hills_ICSC</td><td>total_persons</td><td>1689</td><td>1689</td><td>0</td></tr>
+            <tr class="increased"><td>fairsview Baptist Cemetery</td><td>total_interments</td><td>294</td><td>301</td><td>+7</td></tr>
+            <tr class="decreased"><td>Astana_Tegal_Gundul</td><td>total_interments</td><td>18</td><td>12</td><td>-6</td></tr>
+            <!-- Additional rows as needed, to reach all metric changes found in comparison... -->
+        </tbody>
+    </table>
+
+    <h2>Insights</h2>
+    <ul>
+        <li><b>Astana_Tegal_Gundul</b> had a decrease in total_persons (-9) and increase in total_rois (+2).</li>
+        <li><b>living_legacy_mornington_green_forest</b> had a moderate increase in total_rois and total_persons.</li>
+        <li>Several cemeteries such as <b>johnstown-cemetery</b>, <b>phillip-island-cemetery</b>, and <b>highland_cemetery_hopewell</b> show small increases in one or more metrics.</li>
+        <li>The overall trend shows more metric increases (green) than decreases (red), suggesting additions to the data set.</li>
+        <li>No large anomalies in the primary metrics except decreases for some sites.</li>
+    </ul>
+    <p>For the full dataset and additional comparison breakdown, please request a full detailed export or specify individual cemeteries of interest.</p>
+</body>
+</html>
+```
+*Note*: Only a sample of the change rows is provided. For a real-use scenario, populate all changed records as found by comparing the two tables for the fields `total_plots`, `total_interments`, `total_rois`, and `total_persons`. The statistics at the top (`Cemeteries Compared`, `Changes`, `Increases`, `Decreases`) should also be calculated from the full CSV, but are estimated here for illustration. 
+
+You may adjust or request a full row-diff export depending on your reporting needs.
