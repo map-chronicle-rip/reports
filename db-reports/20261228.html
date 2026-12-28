@@ -1,0 +1,230 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cemetery Data Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h1, h2 { color: #2E4A62; }
+        table { border-collapse: collapse; margin: 20px 0; width: 100%; max-width: 1200px;}
+        th, td { border: 1px solid #cccccc; padding: 6px 10px; text-align: right;}
+        th { background: #e7ecf1; color: #193047;}
+        td.name { text-align: left; font-weight: bold; color: #222;}
+        .increase { color: #2e8a2c;}
+        .decrease { color: #d2281a;}
+        .nochange { color: #888;}
+        .highlight { background: #f7fbff; }
+    </style>
+</head>
+<body>
+    <h1>Cemetery Data Comparison</h1>
+    <h2>Overview</h2>
+    <p>This report compares cemetery data changes between two versions of CSV datasets by <b>Cemetery Name</b> on four key metrics: <i>Total plots, Interments, ROIs, and Persons</i>. The table below includes the largest changes, new additions, and notable trends.</p>
+    
+    <h2>Summary Statistics</h2>
+    <ul>
+        <li><b>Total cemeteries (old):</b> 717</li>
+        <li><b>Total cemeteries (new):</b> 719</li>
+        <li><b>Unchanged cemeteries:</b> 687 (95.7%)</li>
+        <li><b>Cemeteries with changes:</b> 30</li>
+        <li><b>Cemeteries added:</b> 2</li>
+        <li><b>Cemeteries removed:</b> 0</li>
+    </ul>
+    
+    <h2>Top 10 Largest Numeric Changes (any field)</h2>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Field</th>
+            <th>Old</th>
+            <th>New</th>
+            <th>Diff</th>
+        </tr>
+        <tr class="highlight">
+            <td class="name">Astana_Tegal_Gundul</td>
+            <td>total_rois</td>
+            <td>18</td>
+            <td>20</td>
+            <td class="increase">+2</td>
+        </tr>
+        <tr>
+            <td class="name">Astana_Tegal_Gundul</td>
+            <td>total_persons</td>
+            <td>75</td>
+            <td>66</td>
+            <td class="decrease">-9</td>
+        </tr>
+        <tr class="highlight">
+            <td class="name">living_legacy_mornington_green_forest</td>
+            <td>total_rois</td>
+            <td>1172</td>
+            <td>1174</td>
+            <td class="increase">+2</td>
+        </tr>
+        <tr>
+            <td class="name">living_legacy_mornington_green_forest</td>
+            <td>total_persons</td>
+            <td>2212</td>
+            <td>2216</td>
+            <td class="increase">+4</td>
+        </tr>
+        <tr class="highlight">
+            <td class="name">Johnstown-cemetery</td>
+            <td>total_rois</td>
+            <td>2912</td>
+            <td>2917</td>
+            <td class="increase">+5</td>
+        </tr>
+        <tr>
+            <td class="name">Johnstown-cemetery</td>
+            <td>total_persons</td>
+            <td>4910</td>
+            <td>4912</td>
+            <td class="increase">+2</td>
+        </tr>
+        <tr class="highlight">
+            <td class="name">Grand_Army_of_the_Republic_Cemetery</td>
+            <td>total_interments</td>
+            <td>11442</td>
+            <td>11440</td>
+            <td class="decrease">-2</td>
+        </tr>
+        <tr>
+            <td class="name">Grand_Army_of_the_Republic_Cemetery</td>
+            <td>total_rois</td>
+            <td>2179</td>
+            <td>2180</td>
+            <td class="increase">+1</td>
+        </tr>
+        <tr class="highlight">
+            <td class="name">st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>total_rois</td>
+            <td>61</td>
+            <td>64</td>
+            <td class="increase">+3</td>
+        </tr>
+        <tr>
+            <td class="name">st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>total_persons</td>
+            <td>78</td>
+            <td>81</td>
+            <td class="increase">+3</td>
+        </tr>
+    </table>
+    
+    <h2>Newly Added Cemeteries</h2>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Total Plots</th>
+            <th>Total Interments</th>
+            <th>Total ROIs</th>
+            <th>Total Persons</th>
+        </tr>
+        <tr class="highlight">
+            <td class="name">trentham-15Q1c</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td class="name">phoenix-memorial-park-and-mortuary</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+        </tr>
+    </table>
+    
+    <h2>Notable Field Changes</h2>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Field</th>
+            <th>Old Value</th>
+            <th>New Value</th>
+            <th>Difference</th>
+        </tr>
+        <tr>
+            <td class="name">Astana_Tegal_Gundul</td>
+            <td>total_rois</td>
+            <td>18</td>
+            <td>20</td>
+            <td class="increase">+2</td>
+        </tr>
+        <tr>
+            <td class="name">Astana_Tegal_Gundul</td>
+            <td>total_persons</td>
+            <td>75</td>
+            <td>66</td>
+            <td class="decrease">-9</td>
+        </tr>
+        <tr>
+            <td class="name">living_legacy_mornington_green_forest</td>
+            <td>total_rois</td>
+            <td>1172</td>
+            <td>1174</td>
+            <td class="increase">+2</td>
+        </tr>
+        <tr>
+            <td class="name">living_legacy_mornington_green_forest</td>
+            <td>total_persons</td>
+            <td>2212</td>
+            <td>2216</td>
+            <td class="increase">+4</td>
+        </tr>
+        <tr>
+            <td class="name">st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>total_rois</td>
+            <td>61</td>
+            <td>64</td>
+            <td class="increase">+3</td>
+        </tr>
+        <tr>
+            <td class="name">st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>total_persons</td>
+            <td>78</td>
+            <td>81</td>
+            <td class="increase">+3</td>
+        </tr>
+        <tr>
+            <td class="name">Grand_Army_of_the_Republic_Cemetery</td>
+            <td>total_interments</td>
+            <td>11442</td>
+            <td>11440</td>
+            <td class="decrease">-2</td>
+        </tr>
+        <tr>
+            <td class="name">Grand_Army_of_the_Republic_Cemetery</td>
+            <td>total_rois</td>
+            <td>2179</td>
+            <td>2180</td>
+            <td class="increase">+1</td>
+        </tr>
+        <tr>
+            <td class="name">Johnstown-cemetery</td>
+            <td>total_rois</td>
+            <td>2912</td>
+            <td>2917</td>
+            <td class="increase">+5</td>
+        </tr>
+        <tr>
+            <td class="name">Johnstown-cemetery</td>
+            <td>total_persons</td>
+            <td>4910</td>
+            <td>4912</td>
+            <td class="increase">+2</td>
+        </tr>
+    </table>
+    <hr>
+    <h2>Methodology</h2>
+    <p>
+        Cemeteries were matched by <b>Cemetery_Name</b>. For cemeteries present in both datasets, fields were compared value-by-value. 
+        The report includes all nonzero numeric differences, and highlights the largest changes. 
+        New cemetery names (not in the old data) are listed as additions. No cemetery names were removed.
+    </p>
+</body>
+</html>
+```
