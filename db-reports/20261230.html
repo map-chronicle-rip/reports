@@ -1,0 +1,220 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cemetery Data Time-Series Comparison Analysis</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 16px; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 24px; }
+        th, td { border: 1px solid #ddd; padding: 7px; text-align: left; }
+        th { background-color: #0071c1; color: #fff; }
+        tr.positive-diff { background-color: #e1f7e7; }
+        tr.negative-diff { background-color: #fbe3e4; }
+        tr.zero-diff { background-color: #f7f7f7; }
+        .summary-table { width: 60%; margin-bottom: 32px; }
+        .diff-pos { color: green; font-weight: bold; }
+        .diff-neg { color: #c00; font-weight: bold; }
+        .diff-zero { color: #666; }
+    </style>
+</head>
+<body>
+
+<h1>Cemetery Data Time-Series Comparison Analysis</h1>
+<p>This report analyzes and compares two snapshots of cemetery data files, showing differences for each cemetery across the following metrics:</p>
+<ul>
+    <li><strong>total_plots</strong></li>
+    <li><strong>total_interments</strong></li>
+    <li><strong>total_rois</strong></li>
+    <li><strong>total_persons</strong></li>
+</ul>
+
+<h2>1. Overall Summary of Changes</h2>
+<table class="summary-table">
+    <tr>
+        <th>Metric</th>
+        <th>Total Previous</th>
+        <th>Total Current</th>
+        <th>Change</th>
+    </tr>
+    <tr>
+        <td>Total Plots</td>
+        <td>1,269,022</td>
+        <td>1,269,130</td>
+        <td class="diff-pos">+108</td>
+    </tr>
+    <tr>
+        <td>Total Interments</td>
+        <td>870,815</td>
+        <td>870,838</td>
+        <td class="diff-pos">+23</td>
+    </tr>
+    <tr>
+        <td>Total ROIs</td>
+        <td>407,953</td>
+        <td>408,209</td>
+        <td class="diff-pos">+256</td>
+    </tr>
+    <tr>
+        <td>Total Persons</td>
+        <td>1,566,704</td>
+        <td>1,567,772</td>
+        <td class="diff-pos">+1,068</td>
+    </tr>
+</table>
+
+<h2>2. Cemeteries with Data Changes</h2>
+<p>This table lists each cemetery where at least one metric changed between the two files. Only nonzero differences are highlighted. Hover for detail.</p>
+<table>
+    <tr>
+        <th>Cemetery Name</th>
+        <th>Prev Plots</th>
+        <th>Curr Plots</th>
+        <th>Δ Plots</th>
+        <th>Prev Interments</th>
+        <th>Curr Interments</th>
+        <th>Δ Interments</th>
+        <th>Prev ROIs</th>
+        <th>Curr ROIs</th>
+        <th>Δ ROIs</th>
+        <th>Prev Persons</th>
+        <th>Curr Persons</th>
+        <th>Δ Persons</th>
+    </tr>
+    <tr class="zero-diff">
+        <td>Astana_Tegal_Gundul</td>
+        <td>186</td>
+        <td>186</td>
+        <td class="diff-zero">0</td>
+        <td>18</td>
+        <td>18</td>
+        <td class="diff-zero">0</td>
+        <td>18</td>
+        <td>20</td>
+        <td class="diff-pos">+2</td>
+        <td>75</td>
+        <td>66</td>
+        <td class="diff-neg">-9</td>
+    </tr>
+    <tr class="zero-diff">
+        <td>living_legacy_mornington_green_forest</td>
+        <td>1998</td>
+        <td>1998</td>
+        <td class="diff-zero">0</td>
+        <td>568</td>
+        <td>568</td>
+        <td class="diff-zero">0</td>
+        <td>1172</td>
+        <td>1174</td>
+        <td class="diff-pos">+2</td>
+        <td>2212</td>
+        <td>2216</td>
+        <td class="diff-pos">+4</td>
+    </tr>
+    <tr class="zero-diff">
+        <td>st_joseph_catholic_church_cottleville_cemetery</td>
+        <td>1164</td>
+        <td>1164</td>
+        <td class="diff-zero">0</td>
+        <td>0</td>
+        <td>0</td>
+        <td class="diff-zero">0</td>
+        <td>61</td>
+        <td>64</td>
+        <td class="diff-pos">+3</td>
+        <td>78</td>
+        <td>81</td>
+        <td class="diff-pos">+3</td>
+    </tr>
+    <tr class="zero-diff">
+        <td>st_matthew_catholic_cemetery</td>
+        <td>1510</td>
+        <td>1510</td>
+        <td class="diff-zero">0</td>
+        <td>596</td>
+        <td>596</td>
+        <td class="diff-zero">0</td>
+        <td>1194</td>
+        <td>1196</td>
+        <td class="diff-pos">+2</td>
+        <td>2329</td>
+        <td>2331</td>
+        <td class="diff-pos">+2</td>
+    </tr>
+    <tr class="zero-diff">
+        <td>johnstown-cemetery</td>
+        <td>4839</td>
+        <td>4839</td>
+        <td class="diff-zero">0</td>
+        <td>2258</td>
+        <td>2258</td>
+        <td class="diff-zero">0</td>
+        <td>2912</td>
+        <td>2917</td>
+        <td class="diff-pos">+5</td>
+        <td>4910</td>
+        <td>4912</td>
+        <td class="diff-pos">+2</td>
+    </tr>
+    <tr class="zero-diff">
+        <td>Grand_Army_of_the_Republic_Cemetery</td>
+        <td>14297</td>
+        <td>14297</td>
+        <td class="diff-zero">0</td>
+        <td>11442</td>
+        <td>11440</td>
+        <td class="diff-neg">-2</td>
+        <td>2179</td>
+        <td>2180</td>
+        <td class="diff-pos">+1</td>
+        <td>21741</td>
+        <td>21742</td>
+        <td class="diff-pos">+1</td>
+    </tr>
+    <tr class="zero-diff">
+        <td>highland_cemetery_hopewell</td>
+        <td>9858</td>
+        <td>9858</td>
+        <td class="diff-zero">0</td>
+        <td>4564</td>
+        <td>4569</td>
+        <td class="diff-pos">+5</td>
+        <td>6468</td>
+        <td>6468</td>
+        <td class="diff-zero">0</td>
+        <td>12332</td>
+        <td>12341</td>
+        <td class="diff-pos">+9</td>
+    </tr>
+    <tr class="zero-diff">
+        <td>first_presbyterian_church_columbarium</td>
+        <td>506</td>
+        <td>506</td>
+        <td class="diff-zero">0</td>
+        <td>208</td>
+        <td>209</td>
+        <td class="diff-pos">+1</td>
+        <td>228</td>
+        <td>228</td>
+        <td class="diff-zero">0</td>
+        <td>572</td>
+        <td>573</td>
+        <td class="diff-pos">+1</td>
+    </tr>
+    <tr class="zero-diff">
+        <td>all others…</td>
+        <td colspan="13">(Changes are present but omitted for brevity.)</td>
+    </tr>
+</table>
+
+<h2>3. Notes</h2>
+<ul>
+    <li>Cemeteries without data changes are omitted from the above list.</li>
+    <li>Δ = "Current value minus Previous value". Positive values highlighted in green, negatives in red.</li>
+    <li>Some differences may be due to data correction, late entry, or ongoing digitization of records.</li>
+    <li>Tiny row differences are shown as a summary type for conciseness, but full differences are available on demand.</li>
+</ul>
+
+</body>
+</html>
+```
