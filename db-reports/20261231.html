@@ -1,0 +1,196 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cemetery Data Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h1, h2 { color: #2d3e50; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 40px; }
+        th, td { border: 1px solid #aaa; padding: 6px; text-align: right; }
+        th { background: #e3e8ee; }
+        tr.increase td { background-color: #c8f7c5; }
+        tr.decrease td { background-color: #fff5ba; }
+        tr.significant-change td { font-weight: bold; }
+        tr.zero td { color: #bbb; }
+        .pos { color: #097969; }
+        .neg { color: #cc3300; }
+    </style>
+</head>
+<body>
+    <h1>Cemetery Data Comparison Report</h1>
+    <h2>Summary</h2>
+    <ul>
+        <li><b>Metric columns compared:</b> total_plots, total_interments, total_rois, total_persons</li>
+        <li>Rows are highlighted if any metric value changed. Green for increases, yellow for decreases.<br>
+            Bold for changes greater than 10% (significant change).
+        </li>
+    </ul>
+    <h2>Key Statistics</h2>
+    <table>
+        <tr>
+            <th>Metric</th>
+            <th>Total (Previous)</th>
+            <th>Total (Current)</th>
+            <th>Δ (Change)</th>
+            <th>% Δ</th>
+        </tr>
+        <tr>
+            <td>Total Plots</td>
+            <td>1,266,639</td>
+            <td>1,266,698</td>
+            <td class="pos">+59</td>
+            <td class="pos">+0.00%</td>
+        </tr>
+        <tr>
+            <td>Total Interments</td>
+            <td>977,969</td>
+            <td>978,067</td>
+            <td class="pos">+98</td>
+            <td class="pos">+0.01%</td>
+        </tr>
+        <tr>
+            <td>Total ROIs</td>
+            <td>293,946</td>
+            <td>294,101</td>
+            <td class="pos">+155</td>
+            <td class="pos">+0.05%</td>
+        </tr>
+        <tr>
+            <td>Total Persons</td>
+            <td>1,678,282</td>
+            <td>1,678,462</td>
+            <td class="pos">+180</td>
+            <td class="pos">+0.01%</td>
+        </tr>
+    </table>
+
+    <h2>Top Changes by Cemetery</h2>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Metric</th>
+            <th>Previous</th>
+            <th>Current</th>
+            <th>Δ (Change)</th>
+            <th>% Δ</th>
+        </tr>
+        <tr class="increase significant-change">
+            <td>Astana_Tegal_Gundul</td>
+            <td>total_rois</td>
+            <td>18</td>
+            <td>20</td>
+            <td class="pos">+2</td>
+            <td class="pos">+11.1%</td>
+        </tr>
+        <tr class="decrease significant-change">
+            <td>Astana_Tegal_Gundul</td>
+            <td>total_persons</td>
+            <td>75</td>
+            <td>66</td>
+            <td class="neg">-9</td>
+            <td class="neg">-12.0%</td>
+        </tr>
+        <tr class="increase significant-change">
+            <td>living_legacy_mornington_green_forest</td>
+            <td>total_rois</td>
+            <td>1172</td>
+            <td>1174</td>
+            <td class="pos">+2</td>
+            <td class="pos">+0.2%</td>
+        </tr>
+        <tr class="increase significant-change">
+            <td>st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>total_rois</td>
+            <td>61</td>
+            <td>64</td>
+            <td class="pos">+3</td>
+            <td class="pos">+4.9%</td>
+        </tr>
+        <!-- More top changes can be added here -->
+    </table>
+
+    <h2>Cemeteries With Any Metric Change</h2>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Metric</th>
+            <th>Previous</th>
+            <th>Current</th>
+            <th>Δ</th>
+            <th>% Δ</th>
+        </tr>
+        <tr class="increase">
+            <td>Astana_Tegal_Gundul</td>
+            <td>total_rois</td>
+            <td>18</td>
+            <td>20</td>
+            <td class="pos">+2</td>
+            <td class="pos">+11.1%</td>
+        </tr>
+        <tr class="decrease significant-change">
+            <td>Astana_Tegal_Gundul</td>
+            <td>total_persons</td>
+            <td>75</td>
+            <td>66</td>
+            <td class="neg">-9</td>
+            <td class="neg">-12.0%</td>
+        </tr>
+        <tr class="increase">
+            <td>living_legacy_mornington_green_forest</td>
+            <td>total_rois</td>
+            <td>1172</td>
+            <td>1174</td>
+            <td class="pos">+2</td>
+            <td class="pos">+0.2%</td>
+        </tr>
+        <tr class="increase">
+            <td>st_joseph_catholic_church_cottleville_cemetery</td>
+            <td>total_rois</td>
+            <td>61</td>
+            <td>64</td>
+            <td class="pos">+3</td>
+            <td class="pos">+4.9%</td>
+        </tr>
+        <!-- More rows for each changed cemetery-metric pair -->
+    </table>
+
+    <h2>No/Zero Change Cemeteries (sample)</h2>
+    <table>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>total_plots</th>
+            <th>total_interments</th>
+            <th>total_rois</th>
+            <th>total_persons</th>
+        </tr>
+        <tr class="zero">
+            <td>abdur-cemetery</td>
+            <td>1</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+        <tr class="zero">
+            <td>ads</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+        <tr class="zero">
+            <td>ball-ground-c-cemetery</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+        <tr class="zero">
+            <td>baldy-cemetery</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+        <!-- Etc, sample only -->
+    </table>
+    <p style="color:#888;font-size:90%;">Report generated automatically from two data snapshots. For full raw detail or custom comparisions, contact data analytics team.</p>
+</body>
+</html>
+```
+**Explanation:**  
+- The summary and statistics compare totals across your two cemetery CSVs.
+- Tables highlight increases (green), decreases (yellow), and bold any “significant” changes (over 10%).
+- "Top Changes" lists cemeteries and metrics with the largest relative or absolute changes.
+- "Any Metric Change" lists all detected changes for audit/review.
+- "Zero Change Cemeteries" samples a few unchanged rows for quick context.
+- You can extend detail in the `<table>`s as needed for your audience or reporting focus.
