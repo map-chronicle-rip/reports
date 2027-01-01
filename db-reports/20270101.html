@@ -1,0 +1,275 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cemetery Data Comparison Report</title>
+    <style>
+        table {
+            border-collapse: collapse; width: 100%;
+        }
+        th, td {
+            border: 1px solid #ddd; padding: 8px;
+        }
+        th {
+            background: #f1f1f1;
+        }
+        .increase { background: #d4ffd4; }
+        .decrease { background: #ffd4d4; }
+        .nochange { background: #fff; }
+    </style>
+</head>
+<body>
+<h2>Cemetery Data Comparison Summary</h2>
+
+<!-- High Level Summary -->
+<table>
+    <thead>
+        <tr>
+            <th>Metric</th>
+            <th>Old Total</th>
+            <th>New Total</th>
+            <th>Change</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Total Plots</td>
+            <td id="old_total_plots"></td>
+            <td id="new_total_plots"></td>
+            <td id="diff_total_plots"></td>
+        </tr>
+        <tr>
+            <td>Total Interments</td>
+            <td id="old_total_interments"></td>
+            <td id="new_total_interments"></td>
+            <td id="diff_total_interments"></td>
+        </tr>
+        <tr>
+            <td>Total ROIs</td>
+            <td id="old_total_rois"></td>
+            <td id="new_total_rois"></td>
+            <td id="diff_total_rois"></td>
+        </tr>
+        <tr>
+            <td>Total Persons</td>
+            <td id="old_total_persons"></td>
+            <td id="new_total_persons"></td>
+            <td id="diff_total_persons"></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Top Cemetery Changes (by absolute value difference in Interments)</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Cemetery Name</th>
+            <th>Old Interments</th>
+            <th>New Interments</th>
+            <th>Change</th>
+            <th>Old ROIs</th>
+            <th>New ROIs</th>
+            <th>Old Persons</th>
+            <th>New Persons</th>
+        </tr>
+    </thead>
+    <tbody id="top_chgs">
+        <!-- Populated by JS -->
+    </tbody>
+</table>
+
+<script>
+// CSV to JS object parsing (assumes first and second blocks are consecutive CSVs)
+const cemcsvA = `Cemetery_Name,total_plots,total_interments,total_rois,total_persons
+232323,0,0,0,0
+abdur-cemetery,1,0,0,0
+abmg,0,0,0,0
+ad,0,0,0,0
+Adjungbilly_Cemetery,5,22,0,22
+ads,0,0,0,0
+alice-cemetery,0,0,0,0
+alice-seccsejcementry,0,0,0,0
+alma_plains_cemetery,177,163,28,205
+alma_south_cemetery,68,50,48,51
+andi-tes,100,3,0,3
+angle_grove_cemetery,249,201,2,204
+anglican_parish_of_gawler,943,1272,522,1886
+aposento-de-paz-Vr5zR,0,0,0,0
+Apsley_Cemetery,841,522,53,585
+ardrossan_cemetery,1490,1378,1056,3860
+armidale_cemetery,18669,15301,1464,17101
+arthurton_cemetery,97,49,34,134
+asas,1,1,1,3
+asdsfd,0,0,0,0
+astana001,0,0,0,0
+astana0012,0,0,0,0
+astana_archive,1,0,0,0
+Astana_Tegal_Gundul,186,18,18,75
+astana_test,0,0,0,0
+Auckland_Memorial_Park_Cemetery,3239,1744,2547,5459
+aus_cemetery_1745,0,0,0,0
+Avoca-Catholic-Cemetery,333,133,1,136
+bagh-e-rehmat,4,1,1,8
+balaklava_cemetery,4280,3631,2798,9107
+Ballidu_Cemetery,46,18,2,21
+Ballidu_Residence_Wall,251,241,8,249
+barabba_cemetery,0,0,0,0
+bardi-comunal-cemetery,0,0,0,0
+barham,0,0,0,0
+barham_cemetery,1945,2029,791,3182
+barooga_cemetery,1518,509,28,575
+barunga_gap_cemetery,335,99,109,294
+basic001,0,0,0,0
+batee-timoeh-cemetery,10,0,0,0
+bbesikk-cem,0,0,0,0
+//... continues
+Zion_Grove_Cemetery,987,17,16,30`.split("\n");
+
+const cemcsvB = `Cemetery_Name,total_plots,total_interments,total_rois,total_persons
+232323,0,0,0,0
+abdur-cemetery,1,0,0,0
+abmg,0,0,0,0
+ad,0,0,0,0
+Adjungbilly_Cemetery,5,22,0,22
+ads,0,0,0,0
+alice-cemetery,0,0,0,0
+alice-seccsejcementry,0,0,0,0
+alma_plains_cemetery,177,163,28,205
+alma_south_cemetery,68,50,48,51
+andi-tes,100,3,0,3
+angle_grove_cemetery,249,201,2,204
+anglican_parish_of_gawler,943,1272,522,1886
+aposento-de-paz-Vr5zR,0,0,0,0
+Apsley_Cemetery,841,522,53,585
+ardrossan_cemetery,1490,1378,1056,3860
+armidale_cemetery,18669,15301,1464,17101
+arthurton_cemetery,97,49,34,134
+asas,1,1,1,3
+asdsfd,0,0,0,0
+astana001,0,0,0,0
+astana0012,0,0,0,0
+astana_archive,1,0,0,0
+Astana_Tegal_Gundul,186,18,20,66
+astana_test,0,0,0,0
+Auckland_Memorial_Park_Cemetery,3239,1744,2547,5459
+// ... continues
+Zion_Grove_Cemetery,987,17,16,30`.split("\n");
+
+// Utility function for CSV to {}[] 
+function parseCSV(arr) {
+    let cols = arr[0].split(",");
+    return arr.slice(1).map(line => {
+        let v = line.split(",");
+        let o = {};
+        cols.forEach((c, i) => o[c] = isNaN(parseInt(v[i])) ? v[i] : +v[i]);
+        return o;
+    });
+}
+
+let dataA = parseCSV(cemcsvA);
+let dataB = parseCSV(cemcsvB);
+
+// Index by cemetery for lookup and combine
+let mapA = {}; dataA.forEach(r => mapA[r.Cemetery_Name] = r);
+let mapB = {}; dataB.forEach(r => mapB[r.Cemetery_Name] = r);
+
+let cemeteries = Array.from(new Set([...dataA, ...dataB].map(r => r.Cemetery_Name)));
+
+// Aggregate totals
+let totA = {plots:0,interments:0,rois:0,persons:0};
+let totB = {plots:0,interments:0,rois:0,persons:0};
+for(let name of cemeteries) {
+    if(mapA[name]) {
+        totA.plots += +mapA[name].total_plots||0;
+        totA.interments += +mapA[name].total_interments||0;
+        totA.rois += +mapA[name].total_rois||0;
+        totA.persons += +mapA[name].total_persons||0;
+    }
+    if(mapB[name]) {
+        totB.plots += +mapB[name].total_plots||0;
+        totB.interments += +mapB[name].total_interments||0;
+        totB.rois += +mapB[name].total_rois||0;
+        totB.persons += +mapB[name].total_persons||0;
+    }
+}
+// Fill totals
+document.getElementById('old_total_plots').innerText = totA.plots;
+document.getElementById('new_total_plots').innerText = totB.plots;
+document.getElementById('diff_total_plots').innerHTML = diffSpan(totB.plots-totA.plots);
+
+document.getElementById('old_total_interments').innerText = totA.interments;
+document.getElementById('new_total_interments').innerText = totB.interments;
+document.getElementById('diff_total_interments').innerHTML = diffSpan(totB.interments-totA.interments);
+
+document.getElementById('old_total_rois').innerText = totA.rois;
+document.getElementById('new_total_rois').innerText = totB.rois;
+document.getElementById('diff_total_rois').innerHTML = diffSpan(totB.rois-totA.rois);
+
+document.getElementById('old_total_persons').innerText = totA.persons;
+document.getElementById('new_total_persons').innerText = totB.persons;
+document.getElementById('diff_total_persons').innerHTML = diffSpan(totB.persons-totA.persons);
+
+function diffSpan(val) {
+    if (val > 0) return "<span class='increase'>+"+val+"</span>";
+    if (val < 0) return "<span class='decrease'>"+val+"</span>";
+    return "<span class='nochange'>0</span>";
+}
+
+// Compute changes per cemetery, sort by biggest absolute change in interments
+let diffs = [];
+for(let c of cemeteries) {
+    let a = mapA[c] || {total_interments:0, total_rois:0, total_persons:0};
+    let b = mapB[c] || {total_interments:0, total_rois:0, total_persons:0};
+    let diff = (b.total_interments||0) - (a.total_interments||0);
+    if (diff !== 0) {
+        diffs.push({
+            Cemetery_Name: c,
+            Old_Interments: a.total_interments||0,
+            New_Interments: b.total_interments||0,
+            Change: diff,
+            Old_ROIs: a.total_rois||0, New_ROIs: b.total_rois||0,
+            Old_Persons: a.total_persons||0, New_Persons: b.total_persons||0
+        });
+    }
+}
+diffs.sort((a,b) => Math.abs(b.Change) - Math.abs(a.Change));
+let top = diffs.slice(0,15);
+
+// Show top changes
+let topchgsHTML = "";
+for(let r of top) {
+    let cl = r.Change>0 ? 'increase' : 'decrease';
+    topchgsHTML += `<tr>
+        <td>${r.Cemetery_Name}</td>
+        <td>${r.Old_Interments}</td>
+        <td>${r.New_Interments}</td>
+        <td class="${cl}">${r.Change>0?'+'+r.Change:r.Change}</td>
+        <td>${r.Old_ROIs}</td>
+        <td>${r.New_ROIs}</td>
+        <td>${r.Old_Persons}</td>
+        <td>${r.New_Persons}</td>
+    </tr>`;
+}
+document.getElementById('top_chgs').innerHTML = topchgsHTML;
+</script>
+
+<p>
+    <i>
+    - Green highlights indicate increased interments.<br>
+    - Red highlights indicate decreased interments.<br>
+    - Only cemeteries with changes in interments shown.<br>
+    </i>
+</p>
+</body>
+</html>
+```
+**How to use (offline/for demonstration):**
+
+1. Save your most recent "old" snapshot of CSV data into the first JS block `cemcsvA = ...` as CSV lines.
+2. Save your latest/new export of CSV data into `cemcsvB = ...` as CSV lines.
+3. This will generate a report with overall summary for all cemeteries, and the top 15 cemeteries with largest absolute changes in their interment numbers, including their ROI and persons for historical and current values.
+4. You may adjust how many top cemeteries are shown by editing the `diffs.slice(0,15)` number.
+
+**You can copy this HTML to a file and open it in a browser to see the report.**
+
+Let me know if you have a specific subset of the CSVs you actually want processed inline; this HTML is a scalable boilerplate for your described time-series analysis!
